@@ -1,0 +1,243 @@
+# ==============================================================================
+# Postpaid "Non-telco benefits" valuation (5 % weight in the postpaid gap analysis)
+# ==============================================================================
+# Copied from the business workbook Omantel_Postpaid_Gap_Analysis_ATL_V1.0.3.xlsx,
+# sheet "Benefit Values" (see docs/solved_queries.md Q18). Edit values here;
+# the code recomputes every plan's monthly benefit value from this file.
+#
+# How a plan's value is computed:
+#   1. Each option below gets a monthly OMR value from its type:
+#        cash_voucher                   = face_value x shares.cash_voucher
+#        purchase_discount              = face_value x shares.purchase_discount
+#        free_subscription              = retail price of the service
+#        subscription_discount          = discount_pct x price x shares.subscription_discount
+#        free_subscription_plus_voucher = price + face_value x shares.cash_voucher
+#        not_valued                     = 0 (shown, never counted)
+#   2. The plan counts its `picks` most valuable options (best-pick rule).
+#   A service with price null counts as 0 until a price is entered.
+
+shares:
+  cash_voucher: 1           # works like cash
+  purchase_discount: 0.5      # "X OMR discount" only pays out if the customer spends with that partner
+  subscription_discount: 0.5  # % discount only pays out if the customer subscribes anyway
+
+levels:            # label only (Strong / Good / Basic / None)
+  strong_from: 4
+  good_from: 2.5
+
+retail_prices_omr:  # monthly retail price in Oman; null = price not yet found (counts as 0)
+  "OSN+": 3.2                     # Ooredoo Oman OSN+ page: Standard plan 3.2/month
+  "STARZPLAY": 4.2                # Ooredoo Oman STARZPLAY page: 4.200/month
+  "Shahid VIP": 2.99              # Ooredoo Oman Shahid VIP page: OMR 2.990/month incl. VAT (same page also says 1.99 — confirm)
+  "YouTube Premium": null         # Price needed (Oman)
+  "Omantel Entertainer": null     # Price needed
+  "TOD Mobile": null              # Price needed
+  "Yango / Otaxi": null           # Price needed (subscription part only; voucher valued separately)
+
+# Not valued on purpose (workbook note): Vodafone Musafir (roaming feature, scored under
+# roaming); Ooredoo O Plus 100 RO 200 device voucher (one-off); Omantel Al Ufuq VIP benefits.
+plans:
+  omantel:
+    "Baqati 11":
+      product_id: USG_1274460
+      picks: 0
+      workbook_monthly_value: 0
+      options: []
+    "Baqati 14":
+      product_id: USG_1274470
+      picks: 1
+      workbook_monthly_value: 1
+      options:
+        - {option: "App purchase", offer: "1 OMR discount", type: purchase_discount, face_value: 1}
+        - {option: "Gift cards", offer: "1 OMR discount", type: purchase_discount, face_value: 1}
+        - {option: "Talabat", offer: "1 OMR Voucher", type: cash_voucher, face_value: 1}
+        - {option: "TMDone", offer: "1 OMR Voucher", type: cash_voucher, face_value: 1}
+        - {option: "Omantel Entertainer", offer: "50% discount on Subscription", type: subscription_discount, discount_pct: 0.5, service: "Omantel Entertainer"}
+        - {option: "Shahid VIP", offer: "50% discount on Subscription", type: subscription_discount, discount_pct: 0.5, service: "Shahid VIP"}
+        - {option: "YouTube Premium", offer: "30% discount on Subscription", type: subscription_discount, discount_pct: 0.3, service: "YouTube Premium"}
+        - {option: "TOD Mobile", offer: "25% discount on Subscription", type: subscription_discount, discount_pct: 0.25, service: "TOD Mobile"}
+        - {option: "Yango / Otaxi", offer: "Free Subscription & 1 OMR Voucher", type: free_subscription_plus_voucher, face_value: 1, service: "Yango / Otaxi"}
+    "Baqati 18":
+      product_id: USG_1274480
+      picks: 1
+      workbook_monthly_value: 1
+      options:
+        - {option: "App purchase", offer: "1 OMR discount", type: purchase_discount, face_value: 1}
+        - {option: "Gift cards", offer: "1 OMR discount", type: purchase_discount, face_value: 1}
+        - {option: "Talabat", offer: "1 OMR Voucher", type: cash_voucher, face_value: 1}
+        - {option: "TMDone", offer: "1 OMR Voucher", type: cash_voucher, face_value: 1}
+        - {option: "Omantel Entertainer", offer: "50% discount on Subscription", type: subscription_discount, discount_pct: 0.5, service: "Omantel Entertainer"}
+        - {option: "Shahid VIP", offer: "50% discount on Subscription", type: subscription_discount, discount_pct: 0.5, service: "Shahid VIP"}
+        - {option: "YouTube Premium", offer: "30% discount on Subscription", type: subscription_discount, discount_pct: 0.3, service: "YouTube Premium"}
+        - {option: "TOD Mobile", offer: "25% discount on Subscription", type: subscription_discount, discount_pct: 0.25, service: "TOD Mobile"}
+        - {option: "Yango / Otaxi", offer: "Free Subscription & 1 OMR Voucher", type: free_subscription_plus_voucher, face_value: 1, service: "Yango / Otaxi"}
+    "Baqati 22":
+      product_id: USG_1274490
+      picks: 2
+      workbook_monthly_value: 3.99
+      options:
+        - {option: "App purchase", offer: "2 OMR discount", type: purchase_discount, face_value: 2}
+        - {option: "Gift cards", offer: "2 OMR discount", type: purchase_discount, face_value: 2}
+        - {option: "Talabat", offer: "2 OMR discount", type: purchase_discount, face_value: 2}
+        - {option: "TMDone", offer: "2 OMR discount", type: purchase_discount, face_value: 2}
+        - {option: "Omantel Entertainer", offer: "Free Subscription", type: free_subscription, service: "Omantel Entertainer"}
+        - {option: "Shahid VIP", offer: "Free Subscription", type: free_subscription, service: "Shahid VIP"}
+        - {option: "YouTube Premium", offer: "65% discount on Subscription", type: subscription_discount, discount_pct: 0.65, service: "YouTube Premium"}
+        - {option: "TOD Mobile", offer: "50% discount on Subscription", type: subscription_discount, discount_pct: 0.5, service: "TOD Mobile"}
+        - {option: "Yango / Otaxi", offer: "Free Subscription & 1 OMR Voucher", type: free_subscription_plus_voucher, face_value: 1, service: "Yango / Otaxi"}
+    "Baqati 28":
+      product_id: USG_1274500
+      picks: 2
+      workbook_monthly_value: 4.99
+      options:
+        - {option: "App purchase", offer: "3 OMR discount", type: purchase_discount, face_value: 3}
+        - {option: "Gift cards", offer: "3 OMR discount", type: purchase_discount, face_value: 3}
+        - {option: "Talabat", offer: "3 OMR discount", type: purchase_discount, face_value: 3}
+        - {option: "TMDone", offer: "3 OMR discount", type: purchase_discount, face_value: 3}
+        - {option: "Omantel Entertainer", offer: "Free Subscription", type: free_subscription, service: "Omantel Entertainer"}
+        - {option: "Shahid VIP", offer: "Free Subscription", type: free_subscription, service: "Shahid VIP"}
+        - {option: "YouTube Premium", offer: "Free Subscription", type: free_subscription, service: "YouTube Premium"}
+        - {option: "TOD Mobile", offer: "75% discount on Subscription", type: subscription_discount, discount_pct: 0.75, service: "TOD Mobile"}
+        - {option: "Yango / Otaxi", offer: "Free Subscription & 2 OMR Voucher", type: free_subscription_plus_voucher, face_value: 2, service: "Yango / Otaxi"}
+    "Baqati 38":
+      product_id: USG_1274510
+      picks: 2
+      workbook_monthly_value: 5.99
+      options:
+        - {option: "App purchase", offer: "4 OMR discount", type: purchase_discount, face_value: 4}
+        - {option: "Gift cards", offer: "4 OMR discount", type: purchase_discount, face_value: 4}
+        - {option: "Talabat", offer: "4 OMR discount", type: purchase_discount, face_value: 4}
+        - {option: "TMDone", offer: "4 OMR discount", type: purchase_discount, face_value: 4}
+        - {option: "Omantel Entertainer", offer: "Free Subscription", type: free_subscription, service: "Omantel Entertainer"}
+        - {option: "Shahid VIP", offer: "Free Subscription", type: free_subscription, service: "Shahid VIP"}
+        - {option: "YouTube Premium", offer: "Free Subscription", type: free_subscription, service: "YouTube Premium"}
+        - {option: "TOD Mobile", offer: "Free Subscription", type: free_subscription, service: "TOD Mobile"}
+        - {option: "Yango / Otaxi", offer: "Free Subscription & 3 OMR Voucher", type: free_subscription_plus_voucher, face_value: 3, service: "Yango / Otaxi"}
+    "Baqati Al Ufuq":
+      product_id: EXCEL_BAQATI_AL_UFUQ
+      picks: 0
+      workbook_monthly_value: 0
+      options: []
+  vodafone:
+    "BLACK 12":
+      picks: 1
+      workbook_monthly_value: 3.2
+      options:
+        - {option: "OSN+", offer: "Free OSN+ subscription for 12 months", type: free_subscription, service: "OSN+"}
+        - {option: "Musafir", offer: "Musafir roaming feature", type: not_valued}
+    "BLACK 16":
+      picks: 1
+      workbook_monthly_value: 3.2
+      options:
+        - {option: "OSN+", offer: "Free OSN+ subscription for 12 months", type: free_subscription, service: "OSN+"}
+        - {option: "Musafir", offer: "Musafir roaming feature", type: not_valued}
+    "BLACK 20":
+      picks: 1
+      workbook_monthly_value: 3.2
+      options:
+        - {option: "OSN+", offer: "Free OSN+ subscription for 12 months", type: free_subscription, service: "OSN+"}
+        - {option: "Musafir", offer: "Musafir roaming feature", type: not_valued}
+    "BLACK 24":
+      picks: 1
+      workbook_monthly_value: 3.2
+      options:
+        - {option: "OSN+", offer: "Free OSN+ subscription for 12 months", type: free_subscription, service: "OSN+"}
+        - {option: "Musafir", offer: "Musafir roaming feature", type: not_valued}
+    "BLACK 36":
+      picks: 1
+      workbook_monthly_value: 3.2
+      options:
+        - {option: "OSN+", offer: "Free OSN+ subscription for 12 months", type: free_subscription, service: "OSN+"}
+        - {option: "Musafir", offer: "Musafir roaming feature", type: not_valued}
+  ooredoo:
+    "O Plus 10":
+      picks: 1
+      workbook_monthly_value: 1   # workbook value before the Q17 addition
+      options:
+        - {option: "Gift card", offer: "1 RO gift card", type: cash_voucher, face_value: 1}
+    "O Plus 15":
+      picks: 1
+      workbook_monthly_value: 4.2   # workbook value before the Q17 addition
+      options:
+        - {option: "Gift card", offer: "1 RO gift card", type: cash_voucher, face_value: 1}
+        - {option: "STARZPLAY", offer: "Free subscription (instead of the gift card)", type: free_subscription, service: "STARZPLAY"}
+    "O Plus 20":
+      picks: 1
+      workbook_monthly_value: 4.2   # workbook value before the Q17 addition
+      options:
+        - {option: "Gift card", offer: "2 RO gift card", type: cash_voucher, face_value: 2}
+        - {option: "STARZPLAY", offer: "Free subscription (instead of the gift card)", type: free_subscription, service: "STARZPLAY"}
+    "O Plus 25":
+      picks: 1
+      workbook_monthly_value: 4.2   # workbook value before the Q17 addition
+      options:
+        - {option: "Gift card", offer: "3 RO gift card", type: cash_voucher, face_value: 3}
+        - {option: "STARZPLAY", offer: "Free subscription (instead of the gift card)", type: free_subscription, service: "STARZPLAY"}
+    "O Plus 30":
+      picks: 1
+      workbook_monthly_value: 4.2   # workbook value before the Q17 addition
+      options:
+        - {option: "Gift card", offer: "4 RO gift card", type: cash_voucher, face_value: 4}
+        - {option: "STARZPLAY", offer: "Free subscription (instead of the gift card)", type: free_subscription, service: "STARZPLAY"}
+    "O Plus 50":
+      picks: 1
+      workbook_monthly_value: 5   # workbook value before the Q17 addition
+      options:
+        - {option: "Gift card", offer: "5 RO gift card", type: cash_voucher, face_value: 5}
+        - {option: "STARZPLAY", offer: "Free subscription (instead of the gift card)", type: free_subscription, service: "STARZPLAY"}
+    "O Plus 100":
+      picks: 1
+      workbook_monthly_value: 6   # workbook value before the Q17 addition
+      options:
+        - {option: "Gift card", offer: "6 RO gift card", type: cash_voucher, face_value: 6}
+        - {option: "STARZPLAY", offer: "Free subscription (instead of the gift card)", type: free_subscription, service: "STARZPLAY"}
+        - {option: "Device voucher", offer: "RO 200 device voucher (one-off)", type: not_valued, face_value: 200}
+    "O 10":
+      # Not in the workbook (picks 0 there): gift card kept from the Ooredoo JSON, Q17.
+      # Remove this block if the business confirms no-contract O plans have no gift card.
+      picks: 1
+      workbook_monthly_value: 0   # workbook value before the Q17 addition
+      options:
+        - {option: "Gift card", offer: "1 RO gift card", type: cash_voucher, face_value: 1}
+    "O 15":
+      # Not in the workbook (picks 0 there): gift card kept from the Ooredoo JSON, Q17.
+      # Remove this block if the business confirms no-contract O plans have no gift card.
+      picks: 1
+      workbook_monthly_value: 0   # workbook value before the Q17 addition
+      options:
+        - {option: "Gift card", offer: "1 RO gift card", type: cash_voucher, face_value: 1}
+    "O 20":
+      # Not in the workbook (picks 0 there): gift card kept from the Ooredoo JSON, Q17.
+      # Remove this block if the business confirms no-contract O plans have no gift card.
+      picks: 1
+      workbook_monthly_value: 0   # workbook value before the Q17 addition
+      options:
+        - {option: "Gift card", offer: "2 RO gift card", type: cash_voucher, face_value: 2}
+    "O 25":
+      # Not in the workbook (picks 0 there): gift card kept from the Ooredoo JSON, Q17.
+      # Remove this block if the business confirms no-contract O plans have no gift card.
+      picks: 1
+      workbook_monthly_value: 0   # workbook value before the Q17 addition
+      options:
+        - {option: "Gift card", offer: "3 RO gift card", type: cash_voucher, face_value: 3}
+    "O 30":
+      # Not in the workbook (picks 0 there): gift card kept from the Ooredoo JSON, Q17.
+      # Remove this block if the business confirms no-contract O plans have no gift card.
+      picks: 1
+      workbook_monthly_value: 0   # workbook value before the Q17 addition
+      options:
+        - {option: "Gift card", offer: "4 RO gift card", type: cash_voucher, face_value: 4}
+    "O 50":
+      # Not in the workbook (picks 0 there): gift card kept from the Ooredoo JSON, Q17.
+      # Remove this block if the business confirms no-contract O plans have no gift card.
+      picks: 1
+      workbook_monthly_value: 0   # workbook value before the Q17 addition
+      options:
+        - {option: "Gift card", offer: "5 RO gift card", type: cash_voucher, face_value: 5}
+    "O 100":
+      # Not in the workbook (picks 0 there): gift card kept from the Ooredoo JSON, Q17.
+      # Remove this block if the business confirms no-contract O plans have no gift card.
+      picks: 1
+      workbook_monthly_value: 0   # workbook value before the Q17 addition
+      options:
+        - {option: "Gift card", offer: "6 RO gift card", type: cash_voucher, face_value: 6}

@@ -1,0 +1,476 @@
+# ==============================================================================
+# Workbook-style gap analysis (Prepaid / Postpaid / Home Broadband)
+# ==============================================================================
+# Reproduces the three business workbooks (data/workbooks/*.xlsx). Parameters,
+# weights and settings are copied from the workbooks' "Weights" and
+# "How It Works" sheets; see docs/solved_queries.md Q1-Q25 for the approved
+# business decisions. No LLM is involved: every number is deterministic.
+#
+# Scoring in one paragraph (all categories):
+#   advantage  = clamp((Omantel - rival) / max(|O|,|R|), -1, 1); "lower is better"
+#                rows are reversed; "Unlimited" beats any number; qualitative
+#                (rank) rows are +1 / -1 / 0 (sign of the rank difference).
+#   share      = weight / total of scored weights (re-scaled, so weights need
+#                not add up to 1; the weights of blanks are NEVER re-scaled)
+#   score      = sum(advantage x share x 100)           (-100 .. +100)
+#   threat     = |score| if score < -threat_threshold else 0
+#   exposure   = 60% customers + 40% revenue, each / biggest plan of the SAME
+#                category x 100
+#   risk       = threat x exposure / 100  -> LOW < medium_from <= MEDIUM < high_from <= HIGH
+
+# ------------------------------------------------------------------------------
+# Defaults shared by every category (a category may override any of them in its
+# own `settings:` block).
+# ------------------------------------------------------------------------------
+settings:
+  par_band: 0.05            # |advantage| <= this is labelled "Par" (label only, points still count)
+  position_threshold: 10    # score > +10 "Omantel ahead", < -10 "<Rival> ahead", else "Balanced"
+  threat_threshold: 10      # a pair is a threat only when score < -10 (Q5). 0 = any negative score
+  exposure:
+    customer_weight: 0.6    # share of exposure driven by the plan's average active customers
+    revenue_weight: 0.4     # share of exposure driven by the plan's average monthly revenue
+  risk:
+    medium_from: 5          # risk >= 5 is MEDIUM
+    high_from: 10           # risk >= 10 is HIGH
+  blank_rule: zero          # zero = blank / "Not listed" counts as 0 (weight kept); neutral = row scores 0 (weight kept)
+  score_decimals: null      # round the pair score to N decimals before position/threat (null = no rounding)
+  risk_decimals: null       # round the risk to N decimals (null = no rounding)
+
+# ------------------------------------------------------------------------------
+# Input files (relative to the repository root) -- do not edit the data files.
+# ------------------------------------------------------------------------------
+data:
+  prepaid_catalogue: data/omantel/PREPAID_PRODUCT_CATALOG.csv
+  postpaid_catalogue: data/omantel/POSTPAID_PRODUCT_CATALOG.csv
+  hbb_catalogue: data/omantel/HBB_PRODUCT_CATALOGUE.csv
+  performance: data/omantel/PRODUCT_PERFORMANCE.csv
+  benefit_values: config/benefit_values.yaml
+  # competitor files: {operator} / {category} are filled in; only the *_updated.json format is used
+  competitor_file: data/competitors/{operator}/{category}_{operator}_derived_features_updated.json
+  competitors:
+    ooredoo: Ooredoo
+    vodafone: Vodafone
+    friendi: Friendi
+    renna: Renna
+    awasr: Awasr
+    
+
+categories:
+  # ============================================================================
+  # PREPAID  (Omantel_Prepaid_Gap_Analysis_ATL_V1.1.0.xlsx)
+  # ============================================================================
+  prepaid:
+    label: Prepaid
+    competitor_category: prepaid          # competitor file prefix
+    competitor_plans_key: master_plans    # JSON list holding the competitor's main plans
+    settings:
+      blank_rule: zero                    # Q6: blank = 0, weight kept
+      score_decimals: 1                   # workbook: ROUND(SUM(points), 1)
+      risk_decimals: 1                    # workbook: ROUND(threat x exposure / 100, 1)
+    tiers:                                # local-voice tier cut-offs (Q3: always derived from minutes)
+      medium_from: 100                    # < 100 min = 1-Low
+      high_from: 250                      # >= 250 min = 3-High; Unlimited = 4
+    rank_tables:                          # catalogue text -> rank (lower-case, "N-" prefix stripped)
+      intl_calling:                       # International Calling Coverage
+        "none": 0
+        "ibp": 1                                # short form used in the newer catalogues
+        "idd minutes to ibp": 1
+        "ibp,philipines": 2
+        "ibp,philippines": 2
+        "idd minutes to ibp,philipines": 2      # spelling as in the data
+        "idd minutes to ibp,philippines": 2     # alias with the correct spelling
+        "global": 3
+      roaming:                            # Roaming voice & data coverage
+        "none": 0
+        "gcc roaming": 1
+        "global": 2
+    pairing:
+      hard_groups: [product_type, validity_group]   # Q24 + Q10: same product type and validity group
+      soft_group: null                    # no soft group for prepaid
+      fallback_across_soft_group: false
+      distance: price                     # nearest price, tie -> cheaper (Q9)
+      price_tolerance: 0.30               # Q10: partner price within +/-30 % of the Omantel price
+      validity_groups:
+        weekly_max_days: 10               # <= 10 days = weekly
+        monthly_max_days: 45              # 11-45 days = monthly; > 45 = long
+      overrides: []                       # e.g. - {rival: ooredoo, omantel_plan: "Hayyak Plus 21", rival_plan: "Hala+ OMR 19"}
+    # sub_product_type matching (2026-11-17) -- applies to prepaid main plans AND prepaid add-ons.
+    # Pairs need the same product_type AND the same sub_product_type (compared case-insensitively;
+    # spaces / hyphens = "_"). A plan whose sub type is blank / "null" / None is never paired.
+    # equivalents: "left counts as right" for matching only (the original label is still shown).
+    sub_type_matching:
+      enabled: true
+      equivalents:
+        data_voice_sms_combo: data_voice_combo   # SMS is a minor extra; it must not block a comparison
+    parameters:                           # weights copied EXACTLY from the Weights sheet (sum 0.997, re-scaled)
+      - {key: price,               label: "Price (OMR)",                                      group: Price,       better_if: lower,  kind: numeric, weight: 0.25,  scored: true}
+      - {key: open_data,           label: "Open data (local / general) (GB)",                 group: Data,        better_if: higher, kind: numeric, weight: 0.198, scored: true}
+      - {key: dedicated_data,      label: "Dedicated data (Social + Entertainment pass) (GB)", group: Data,       better_if: higher, kind: numeric, weight: 0.099, scored: true}
+      - {key: roaming_data,        label: "Intl roaming data (GB)",                           group: Roaming,     better_if: higher, kind: numeric, weight: 0.14,  scored: true}
+      - {key: roaming_minutes,     label: "Roaming minutes overall",                          group: Roaming,     better_if: higher, kind: numeric, weight: 0.06,  scored: true}
+      - {key: intl_voice_minutes,  label: "International voice minutes",                      group: Minutes,     better_if: higher, kind: numeric, weight: 0.15,  scored: true}
+      - {key: validity,            label: "Validity Benefit",                                 group: Qualitative, better_if: better, kind: rank,    weight: 0.02,  scored: true}   # rank = validity in days
+      - {key: local_voice_tier,    label: "Local Voice Benefit (4-tier)",                     group: Qualitative, better_if: better, kind: rank,    weight: 0.02,  scored: true}
+      - {key: intl_calling_rank,   label: "International Calling Coverage",                   group: Qualitative, better_if: better, kind: rank,    weight: 0.02,  scored: true}
+      - {key: roaming_voice_rank,  label: "Roaming Voice Coverage",                           group: Qualitative, better_if: better, kind: rank,    weight: 0.02,  scored: true}
+      - {key: roaming_data_rank,   label: "Roaming Data Coverage",                            group: Qualitative, better_if: better, kind: rank,    weight: 0.02,  scored: true}
+      - {key: local_voice_minutes, label: "Local voice minutes (informative only)",           group: Informative, better_if: higher, kind: info,    weight: 0,     scored: false}
+
+    # --------------------------------------------------------------------------
+    # PREPAID ADD-ONS (active ATL add-ons; same score / threat / exposure / risk formulas)
+    # --------------------------------------------------------------------------
+    # Pairing (Omantel-centric): same add-on type; IDD also the same destination country,
+    # ROAMING the same zone; same validity bucket and price within the tolerance (addons.pairing).
+    # Among the remaining candidates the nearest price wins, then the nearest validity, then the
+    # cheaper one. MB / minutes never limit the match -- they are what is compared.
+    # IDD fallback: when no pack for the exact country exists, a multi-country pack whose
+    # group (destination_groups) contains that country is used (confidence MEDIUM).
+    # No partner -> the Omantel add-on is listed under "No fair match".
+    addons:
+      enabled: true
+      competitor_plans_key: addon_plans   # JSON list holding the competitor's add-ons
+      settings:
+        blank_rule: neutral               # a missing amount scores 0 (never "free" / never 0 units)
+      destination_groups:                 # multi-country packs usable as IDD fallback
+        ibp: [india, bangladesh, pakistan]
+      destination_aliases:                # catalogue text (lower-case, "N-" / "IDD minutes to" stripped) -> destination
+        "india bangladesh pakistan": ibp
+        "ibp (india, bangladesh, pakistan)": ibp
+        "india, bangladesh, pakistan": ibp
+        "united arab emirates": uae
+        "ksa": saudi arabia
+        "philipines": philippines
+      overrides: []                       # e.g. - {rival: ooredoo, omantel_plan: "100 SMS Pack", rival_plan: "More SMS"}
+      pairing:                            # add-on partner limits (2026-11-17); main plans are NOT affected
+        validity_buckets:                 # both add-ons must be in the same bucket (by validity_in_days / validity_days)
+          - {name: daily,   label: "1 day",      max_days: 1}
+          - {name: short,   label: "2-3 days",   max_days: 3}
+          - {name: weekly,  label: "4-10 days",  max_days: 10}
+          - {name: monthly, label: "11-45 days", max_days: 45}
+          - {name: long,    label: "over 45 days"}               # no upper limit
+        price_tolerance: 0.30             # competitor price within +/-30 % of the Omantel price ...
+        min_price_tolerance_omr: 0.30     # ... but never tighter than +/-0.30 OMR (cheap packs)
+        unit_ratio_warning: 5             # main amount (GB / minutes / SMS) differs > 5x -> kept, confidence MEDIUM
+      types:                              # add-on type -> catalogue product types (both operators) + parameters
+        IDD:
+          catalogue_types: [IDD]
+          match_on: destination
+          unlimited_on: idd_minutes       # Unlimited packs pair only with Unlimited packs (limited with limited)
+          parameters:
+            - {key: price,           label: "Price (OMR)",                    group: Price,       better_if: lower,  kind: numeric, weight: 0.30, scored: true}
+            - {key: idd_minutes,     label: "IDD minutes",                    group: Minutes,     better_if: higher, kind: numeric, weight: 0.35, scored: true}
+            - {key: validity_days,   label: "Validity (days)",                group: Validity,    better_if: higher, kind: numeric, weight: 0.15, scored: true}
+            - {key: cost_per_minute, label: "Price per minute (Bz)",          group: Value,       better_if: lower,  kind: numeric, weight: 0.20, scored: true}
+            - {key: destination,     label: "Destination (informative only)", group: Informative, better_if: better, kind: rank,    weight: 0,    scored: false}
+        DATA:
+          catalogue_types: [DATA]
+          unlimited_on: data_gb
+          parameters:
+            - {key: price,           label: "Price (OMR)",                    group: Price,       better_if: lower,  kind: numeric, weight: 0.30, scored: true}
+            - {key: data_gb,         label: "Data (GB)",                      group: Data,        better_if: higher, kind: numeric, weight: 0.35, scored: true}
+            - {key: validity_days,   label: "Validity (days)",                group: Validity,    better_if: higher, kind: numeric, weight: 0.15, scored: true}
+            - {key: cost_per_gb,     label: "Price per GB (Bz)",              group: Value,       better_if: lower,  kind: numeric, weight: 0.20, scored: true}
+        VOICE:
+          catalogue_types: [NV, VOICE]
+          unlimited_on: voice_minutes
+          parameters:
+            - {key: price,           label: "Price (OMR)",                    group: Price,       better_if: lower,  kind: numeric, weight: 0.30, scored: true}
+            - {key: voice_minutes,   label: "Local voice minutes",            group: Minutes,     better_if: higher, kind: numeric, weight: 0.35, scored: true}
+            - {key: validity_days,   label: "Validity (days)",                group: Validity,    better_if: higher, kind: numeric, weight: 0.15, scored: true}
+            - {key: cost_per_minute, label: "Price per minute (Bz)",          group: Value,       better_if: lower,  kind: numeric, weight: 0.20, scored: true}
+        SMS:
+          catalogue_types: [SMS]
+          unlimited_on: sms_count
+          parameters:
+            - {key: price,           label: "Price (OMR)",                    group: Price,       better_if: lower,  kind: numeric, weight: 0.30, scored: true}
+            - {key: sms_count,       label: "SMS",                            group: SMS,         better_if: higher, kind: numeric, weight: 0.35, scored: true}
+            - {key: validity_days,   label: "Validity (days)",                group: Validity,    better_if: higher, kind: numeric, weight: 0.15, scored: true}
+            - {key: cost_per_sms,    label: "Price per SMS (Bz)",             group: Value,       better_if: lower,  kind: numeric, weight: 0.20, scored: true}
+        ROAMING:
+          catalogue_types: [ROAMING]
+          match_on: roaming_zone
+          unlimited_on: roaming_data_gb
+          parameters:
+            - {key: price,           label: "Price (OMR)",                    group: Price,       better_if: lower,  kind: numeric, weight: 0.30, scored: true}
+            - {key: roaming_data_gb, label: "Roaming data (GB)",              group: Roaming,     better_if: higher, kind: numeric, weight: 0.25, scored: true}
+            - {key: roaming_minutes, label: "Roaming minutes",                group: Roaming,     better_if: higher, kind: numeric, weight: 0.10, scored: true}
+            - {key: validity_days,   label: "Validity (days)",                group: Validity,    better_if: higher, kind: numeric, weight: 0.15, scored: true}
+            - {key: cost_per_gb,     label: "Price per GB (Bz)",              group: Value,       better_if: lower,  kind: numeric, weight: 0.20, scored: true}
+            - {key: roaming_zone,    label: "Roaming zone (informative only)", group: Informative, better_if: better, kind: rank,   weight: 0,    scored: false}
+        # COMBO add-ons (e.g. data + voice packs): compared COMBO with COMBO, like main plans.
+        # Initial weights (business option b, 2026-11-17) -- recalibrate here when needed.
+        COMBO:
+          catalogue_types: [COMBO]
+          unlimited_on: data_gb
+          parameters:
+            - {key: price,           label: "Price (OMR)",                    group: Price,       better_if: lower,  kind: numeric, weight: 0.30, scored: true}
+            - {key: data_gb,         label: "Data (GB)",                      group: Data,        better_if: higher, kind: numeric, weight: 0.20, scored: true}
+            - {key: voice_minutes,   label: "Local voice minutes",            group: Minutes,     better_if: higher, kind: numeric, weight: 0.20, scored: true}
+            - {key: validity_days,   label: "Validity (days)",                group: Validity,    better_if: higher, kind: numeric, weight: 0.10, scored: true}
+            - {key: cost_per_gb,     label: "Price per GB (Bz)",              group: Value,       better_if: lower,  kind: numeric, weight: 0.10, scored: true}
+            - {key: cost_per_minute, label: "Price per minute (Bz)",          group: Value,       better_if: lower,  kind: numeric, weight: 0.10, scored: true}
+            - {key: sms_count,       label: "SMS (informative only)",         group: Informative, better_if: higher, kind: info,    weight: 0,    scored: false}
+      # Any add-on product type NOT listed above (e.g. TOURIST, APP_SPECIFIED, or a new type added
+      # later) is still compared -- same product type with same product type, like main plans --
+      # using these parameters. Remove this block to skip unlisted types instead.
+      default_type:
+        unlimited_on: null
+        parameters:
+          - {key: price,           label: "Price (OMR)",                    group: Price,       better_if: lower,  kind: numeric, weight: 0.30, scored: true}
+          - {key: data_gb,         label: "Data (GB)",                      group: Data,        better_if: higher, kind: numeric, weight: 0.20, scored: true}
+          - {key: voice_minutes,   label: "Local voice minutes",            group: Minutes,     better_if: higher, kind: numeric, weight: 0.20, scored: true}
+          - {key: validity_days,   label: "Validity (days)",                group: Validity,    better_if: higher, kind: numeric, weight: 0.10, scored: true}
+          - {key: cost_per_gb,     label: "Price per GB (Bz)",              group: Value,       better_if: lower,  kind: numeric, weight: 0.10, scored: true}
+          - {key: cost_per_minute, label: "Price per minute (Bz)",          group: Value,       better_if: lower,  kind: numeric, weight: 0.10, scored: true}
+          - {key: idd_minutes,     label: "IDD minutes (informative only)", group: Informative, better_if: higher, kind: info,    weight: 0,    scored: false}
+          - {key: sms_count,       label: "SMS (informative only)",         group: Informative, better_if: higher, kind: info,    weight: 0,    scored: false}
+
+  # ============================================================================
+  # POSTPAID  (Omantel_Postpaid_Gap_Analysis_ATL_V1.0.3.xlsx)
+  # ============================================================================
+  postpaid:
+    label: Postpaid
+    competitor_category: postpaid
+    competitor_plans_key: basic_plans
+    settings:
+      blank_rule: zero                    # Q6: blank = 0, weight kept
+    rival_prices_include_vat: false       # workbook setting "Rival prices include 5% VAT?" -> divide rival prices by 1.05 when true
+    vat_divisor: 1.05
+    tiers:
+      medium_from: 500                    # < 500 min = 1-Low (0 min = 0-None)
+      high_from: 1000                     # >= 1000 min = 3-High; Unlimited = 4
+    rank_tables: {}
+    pairing:
+      hard_groups: [product_type]         # Q24
+      soft_group: contract_group          # same contract type first (no contract / 12 months)
+      fallback_across_soft_group: true    # no plan in the same contract group -> nearest plan of another group within +/-30 %
+      distance: price
+      price_tolerance: 0.30
+      validity_groups: {weekly_max_days: 10, monthly_max_days: 45}
+      overrides: []
+    # Omantel scope (2026-11-17): only catalogue rows with product_flag = ATL are compared (main plans
+    # AND add-ons); BTL / DUPLICATE_ID / blank rows are left out.
+    # sub_product_type matching (2026-11-17) -- postpaid main plans AND postpaid add-ons, same rule as
+    # prepaid: same product_type AND same sub_product_type; a blank sub type is never paired.
+    sub_type_matching:
+      enabled: true
+      equivalents:
+        data_voice_sms_combo: data_voice_combo   # SMS is a minor extra; it must not block a comparison
+    parameters:                          # weights copied EXACTLY from the Weights sheet (sum 1.000)
+      - {key: price,              label: "Monthly Price (OMR)",                  group: Price,       better_if: lower,  kind: numeric, weight: 0.25, scored: true}
+      - {key: contract,           label: "Contract",                             group: Qualitative, better_if: better, kind: rank,    weight: 0.02, scored: true}   # no contract 2, 12 months 1
+      - {key: local_data,         label: "Local Data (GB)",                      group: Data,        better_if: higher, kind: numeric, weight: 0.17, scored: true}
+      - {key: gcc_roaming_flag,   label: "GCC Roaming Data (included in Local)", group: Qualitative, better_if: better, kind: rank,    weight: 0.02, scored: true}   # listed = 1, not listed = 0
+      - {key: intl_roaming_data,  label: "International Roaming Data (GB)",      group: Roaming,     better_if: higher, kind: numeric, weight: 0.13, scored: true}
+      - {key: bonus_data,         label: "Bonus Data (GB)",                      group: Data,        better_if: higher, kind: numeric, weight: 0.08, scored: true}
+      - {key: local_voice_tier,   label: "Local Voice Benefit (4-tier)",         group: Qualitative, better_if: better, kind: rank,    weight: 0.02, scored: true}
+      - {key: idd_ibp_minutes,    label: "IDD IBP Minutes",                      group: Minutes,     better_if: higher, kind: numeric, weight: 0.04, scored: true}
+      - {key: idd_gcc_minutes,    label: "IDD GCC Minutes",                      group: Minutes,     better_if: higher, kind: numeric, weight: 0.03, scored: true}
+      - {key: idd_global_minutes, label: "IDD Global Minutes",                   group: Minutes,     better_if: higher, kind: numeric, weight: 0.08, scored: true}
+      - {key: idd_coverage,       label: "IDD Global Coverage",                  group: Qualitative, better_if: higher, kind: numeric, weight: 0.02, scored: true}   # countries (ratio); Global = Unlimited
+      - {key: roaming_minutes,    label: "Roaming Minutes",                      group: Roaming,     better_if: higher, kind: numeric, weight: 0.04, scored: true}
+      - {key: roam_like_home,     label: "Roam Like Home",                       group: Qualitative, better_if: better, kind: rank,    weight: 0.02, scored: true}   # Internet and voice 2, Flexi internet 1
+      # Local SMS removed 2026-12-07 (business: SMS has no importance for postpaid; neither catalogue lists it).
+      - {key: data_rollover,      label: "Data Rollover",                        group: Qualitative, better_if: better, kind: rank,    weight: 0.02, scored: true}   # Yes 2, paid add-on 1
+      - {key: nontelco_benefits,  label: "Non-telco Benefits (OMR/month)",       group: Benefit,     better_if: higher, kind: numeric, weight: 0.05, scored: true}   # config/benefit_values.yaml (Q18)
+      - {key: total_data,         label: "Total Data (GB)",                      group: Informative, better_if: higher, kind: info,    weight: 0,    scored: false}
+      - {key: local_voice_minutes, label: "Local Voice Minutes (raw count)",     group: Informative, better_if: higher, kind: info,    weight: 0,    scored: false}
+      - {key: omr_per_gb,         label: "OMR per GB",                           group: Informative, better_if: lower,  kind: info,    weight: 0,    scored: false}
+      - {key: gift_card_value,    label: "Gift Card Value (OMR/month)",          group: Informative, better_if: higher, kind: info,    weight: 0,    scored: false}
+      - {key: other_benefits,     label: "Other Benefits",                       group: Informative, better_if: better, kind: rank,    weight: 0,    scored: false}
+
+    # --------------------------------------------------------------------------
+    # POSTPAID ADD-ONS (2026-11-17): same rules as prepaid add-ons, EXCEPT coverage. No roaming zone
+    # check. IDD (2026-12-07): minutes from idd_ibp_minutes / intl_gcc_minutes / idd_global_minutes
+    # (whichever is filled) and match_on: coverage -- intl_global_coverage is read as a country list;
+    # a competitor pack must cover every country of the Omantel pack: exactly the same countries
+    # first, else a pack covering them and more (MEDIUM). "Global" covers everything; "N countries"
+    # (no names) covers a named list of up to N countries.
+    # Pairing: same add-on type, same sub_product_type, Unlimited only with Unlimited, same validity
+    # bucket (validity_days -- never the contract column), price within +/-30 %
+    # (min 0.30 OMR); then nearest price, nearest validity, cheaper. Omantel: every row of the
+    # (ATL) catalogue, read with the competitor field names.
+    # Weights copied from the prepaid add-on types -- recalibrate here independently when needed.
+    # --------------------------------------------------------------------------
+    addons:
+      enabled: true
+      competitor_plans_key: addon_plans
+      settings:
+        blank_rule: neutral
+      destination_groups:                 # a name in a coverage list that stands for several countries
+        ibp: [india, bangladesh, pakistan]
+      destination_aliases:                # one country name in a coverage list -> its standard name
+        "united arab emirates": uae
+        "emirates": uae
+        "ksa": saudi arabia
+        "kingdom of saudi arabia": saudi arabia
+        "philipines": philippines
+        "srilanka": sri lanka
+      overrides: []
+      pairing:
+        validity_buckets:
+          - {name: daily,   label: "1 day",      max_days: 1}
+          - {name: short,   label: "2-3 days",   max_days: 3}
+          - {name: weekly,  label: "4-10 days",  max_days: 10}
+          - {name: monthly, label: "11-45 days", max_days: 45}
+          - {name: long,    label: "over 45 days"}
+        price_tolerance: 0.30
+        min_price_tolerance_omr: 0.30
+        unit_ratio_warning: 5
+      types:
+        IDD:
+          catalogue_types: [IDD]
+          match_on: coverage
+          unlimited_on: idd_minutes
+          parameters:
+            - {key: price,           label: "Price (OMR)",                    group: Price,       better_if: lower,  kind: numeric, weight: 0.30, scored: true}
+            - {key: idd_minutes,     label: "IDD minutes",                    group: Minutes,     better_if: higher, kind: numeric, weight: 0.35, scored: true}
+            - {key: validity_days,   label: "Validity (days)",                group: Validity,    better_if: higher, kind: numeric, weight: 0.15, scored: true}
+            - {key: cost_per_minute, label: "Price per minute (Bz)",          group: Value,       better_if: lower,  kind: numeric, weight: 0.20, scored: true}
+            - {key: countries_covered, label: "Countries covered (informative only)", group: Informative, better_if: higher, kind: info, weight: 0, scored: false}
+        DATA:
+          catalogue_types: [DATA]
+          unlimited_on: data_gb
+          parameters:
+            - {key: price,           label: "Price (OMR)",                    group: Price,       better_if: lower,  kind: numeric, weight: 0.30, scored: true}
+            - {key: data_gb,         label: "Data (GB)",                      group: Data,        better_if: higher, kind: numeric, weight: 0.35, scored: true}
+            - {key: validity_days,   label: "Validity (days)",                group: Validity,    better_if: higher, kind: numeric, weight: 0.15, scored: true}
+            - {key: cost_per_gb,     label: "Price per GB (Bz)",              group: Value,       better_if: lower,  kind: numeric, weight: 0.20, scored: true}
+        VOICE:
+          catalogue_types: [NV, VOICE]
+          unlimited_on: voice_minutes
+          parameters:
+            - {key: price,           label: "Price (OMR)",                    group: Price,       better_if: lower,  kind: numeric, weight: 0.30, scored: true}
+            - {key: voice_minutes,   label: "Voice minutes",                  group: Minutes,     better_if: higher, kind: numeric, weight: 0.35, scored: true}
+            - {key: validity_days,   label: "Validity (days)",                group: Validity,    better_if: higher, kind: numeric, weight: 0.15, scored: true}
+            - {key: cost_per_minute, label: "Price per minute (Bz)",          group: Value,       better_if: lower,  kind: numeric, weight: 0.20, scored: true}
+        SMS:
+          catalogue_types: [SMS]
+          unlimited_on: sms_count
+          parameters:
+            - {key: price,           label: "Price (OMR)",                    group: Price,       better_if: lower,  kind: numeric, weight: 0.30, scored: true}
+            - {key: sms_count,       label: "SMS",                            group: SMS,         better_if: higher, kind: numeric, weight: 0.35, scored: true}
+            - {key: validity_days,   label: "Validity (days)",                group: Validity,    better_if: higher, kind: numeric, weight: 0.15, scored: true}
+            - {key: cost_per_sms,    label: "Price per SMS (Bz)",             group: Value,       better_if: lower,  kind: numeric, weight: 0.20, scored: true}
+        ROAMING:
+          catalogue_types: [ROAMING]
+          unlimited_on: roaming_data_gb
+          parameters:
+            - {key: price,           label: "Price (OMR)",                    group: Price,       better_if: lower,  kind: numeric, weight: 0.30, scored: true}
+            - {key: roaming_data_gb, label: "Roaming data (GB)",              group: Roaming,     better_if: higher, kind: numeric, weight: 0.25, scored: true}
+            - {key: roaming_minutes, label: "Roaming minutes",                group: Roaming,     better_if: higher, kind: numeric, weight: 0.10, scored: true}
+            - {key: validity_days,   label: "Validity (days)",                group: Validity,    better_if: higher, kind: numeric, weight: 0.15, scored: true}
+            - {key: cost_per_gb,     label: "Price per GB (Bz)",              group: Value,       better_if: lower,  kind: numeric, weight: 0.20, scored: true}
+        COMBO:
+          catalogue_types: [COMBO]
+          unlimited_on: data_gb
+          parameters:
+            - {key: price,           label: "Price (OMR)",                    group: Price,       better_if: lower,  kind: numeric, weight: 0.30, scored: true}
+            - {key: data_gb,         label: "Data (GB)",                      group: Data,        better_if: higher, kind: numeric, weight: 0.20, scored: true}
+            - {key: voice_minutes,   label: "Voice minutes",                  group: Minutes,     better_if: higher, kind: numeric, weight: 0.20, scored: true}
+            - {key: validity_days,   label: "Validity (days)",                group: Validity,    better_if: higher, kind: numeric, weight: 0.10, scored: true}
+            - {key: cost_per_gb,     label: "Price per GB (Bz)",              group: Value,       better_if: lower,  kind: numeric, weight: 0.10, scored: true}
+            - {key: cost_per_minute, label: "Price per minute (Bz)",          group: Value,       better_if: lower,  kind: numeric, weight: 0.10, scored: true}
+            - {key: sms_count,       label: "SMS (informative only)",         group: Informative, better_if: higher, kind: info,    weight: 0,    scored: false}
+      default_type:                       # any other product type (e.g. APP_SPECIFIED): same type with same type
+        unlimited_on: null
+        parameters:
+          - {key: price,           label: "Price (OMR)",                    group: Price,       better_if: lower,  kind: numeric, weight: 0.30, scored: true}
+          - {key: data_gb,         label: "Data (GB)",                      group: Data,        better_if: higher, kind: numeric, weight: 0.20, scored: true}
+          - {key: voice_minutes,   label: "Voice minutes",                  group: Minutes,     better_if: higher, kind: numeric, weight: 0.20, scored: true}
+          - {key: validity_days,   label: "Validity (days)",                group: Validity,    better_if: higher, kind: numeric, weight: 0.10, scored: true}
+          - {key: cost_per_gb,     label: "Price per GB (Bz)",              group: Value,       better_if: lower,  kind: numeric, weight: 0.10, scored: true}
+          - {key: cost_per_minute, label: "Price per minute (Bz)",          group: Value,       better_if: lower,  kind: numeric, weight: 0.10, scored: true}
+          - {key: idd_minutes,     label: "IDD minutes (informative only)", group: Informative, better_if: higher, kind: info,    weight: 0,    scored: false}
+          - {key: sms_count,       label: "SMS (informative only)",         group: Informative, better_if: higher, kind: info,    weight: 0,    scored: false}
+
+  # ============================================================================
+  # HOME BROADBAND  (Omantel_HBB_Gap_Analysis_V1.0.3.xlsx)
+  # ============================================================================
+  hbb:
+    label: Home Broadband
+    competitor_category: home_internet
+    competitor_plans_key: basic_plans
+    settings:
+      blank_rule: neutral                 # Q6: "Not listed" = unknown -> row scores 0, weight kept, shown "n/l"
+    loyalty_multipliers:                  # Q22: one Makasib point = one Nojoom point = one Wafi point
+      Makasib: 1
+      Nojoom: 1
+      "Wafi Rewards": 1
+    rank_tables:
+      technology: {"fibre": 3, "fiber": 3, "5g": 2, "5g fwa": 2, "4g": 1, "4g fwa": 1}   # only matters for cross-technology pairs
+      contract:   {"prepaid": 3, "no contract": 3, "12 months": 2, "24 months": 1}      # shorter commitment wins
+    pairing:
+      hard_groups: [technology_group]     # same technology (fibre vs fibre, 5G vs 5G)
+      soft_group: contract_group          # then same contract; otherwise fall back across contracts within +/-30 %
+      fallback_across_soft_group: true
+      distance: speed_then_price          # nearest download speed; price when a speed is missing; tie -> cheaper
+      price_tolerance: 0.30
+      validity_groups: {weekly_max_days: 10, monthly_max_days: 45}
+      overrides: []
+    parameters:                           # weights copied EXACTLY from the Weights sheet (sum 1.000)
+      - {key: price,            label: "Monthly Price (OMR)",                 group: Price,       better_if: lower,  kind: numeric, weight: 0.25, scored: true}
+      - {key: download,         label: "Download Speed (Mbps)",               group: Speed,       better_if: higher, kind: numeric, weight: 0.22, scored: true}
+      - {key: upload,           label: "Upload Speed (Mbps)",                 group: Speed,       better_if: higher, kind: numeric, weight: 0.05, scored: true}
+      - {key: data_allowance,   label: "Data Allowance (GB)",                 group: Data,        better_if: higher, kind: numeric, weight: 0.15, scored: true}
+      - {key: contract_rank,    label: "Contract Flexibility",                group: Qualitative, better_if: shorter, kind: rank,   weight: 0.05, scored: true}   # prepaid 3, 12 m 2, 24 m 1
+      - {key: technology_rank,  label: "Technology",                          group: Qualitative, better_if: better, kind: rank,    weight: 0.05, scored: true}   # fibre 3, 5G 2, 4G 1
+      - {key: fixed_line_rank,  label: "Fixed-line Minutes",                  group: Voice,       better_if: better, kind: rank,    weight: 0.03, scored: true}   # unlimited 3, free 2, bundle 1, none 0
+      - {key: intl_discount,    label: "International Call Discount (%)",     group: Voice,       better_if: higher, kind: numeric, weight: 0.02, scored: true}
+      - {key: mesh_rank,        label: "Free Wi-Fi Mesh",                     group: Benefit,     better_if: better, kind: rank,    weight: 0.05, scored: true}   # free device 1, paid option 0
+      - {key: entertainment,    label: "Entertainment Benefits (services)",   group: Benefit,     better_if: higher, kind: numeric, weight: 0.06, scored: true}   # count of services
+      - {key: loyalty_points,   label: "Loyalty Points",                      group: Benefit,     better_if: higher, kind: numeric, weight: 0.03, scored: true}   # points x loyalty_multipliers
+      - {key: installation_fee, label: "Installation Fee (OMR)",              group: Cost,        better_if: lower,  kind: numeric, weight: 0.04, scored: true}
+      - {key: omr_per_100mbps,  label: "OMR per 100 Mbps",                    group: Informative, better_if: lower,  kind: info,    weight: 0,    scored: false}
+    # --------------------------------------------------------------------------
+    # HBB add-ons (2026-11-18): same pairing as prepaid / postpaid add-ons.
+    # Omantel: data/omantel/HBB_PRODUCT_CATALOGUE.csv rows with type = Addon and offer_scope = ATL
+    # (2026-12-10: the catalogue uses the competitor HBB column names; main plans = type Basic_Plan).
+    # Competitor: the file's addon_plans. HBB product_type is the technology (FIBRE / 5G_FWA ...),
+    # so the add-on type is read from sub_product_type (both sides), matched through catalogue_types
+    # (case-insensitive). A sub type not listed is its own type, scored with default_type.
+    # --------------------------------------------------------------------------
+    addons:
+      enabled: true
+      competitor_plans_key: addon_plans
+      settings:
+        blank_rule: neutral
+      overrides: []
+      pairing:
+        validity_buckets:
+          - {name: daily,   label: "1 day",      max_days: 1}
+          - {name: short,   label: "2-3 days",   max_days: 3}
+          - {name: weekly,  label: "4-10 days",  max_days: 10}
+          - {name: monthly, label: "11-45 days", max_days: 45}
+          - {name: long,    label: "over 45 days"}
+        price_tolerance: 0.30
+        min_price_tolerance_omr: 0.30
+        unit_ratio_warning: 5
+      types:
+        VOICE:                            # fixed-line minute packs (Omantel "Family", Awasr Fixed Voice)
+          catalogue_types: [voice, family, fixed_voice]
+          unlimited_on: voice_minutes
+          parameters:
+            - {key: price,           label: "Price (OMR)",                    group: Price,       better_if: lower,  kind: numeric, weight: 0.30, scored: true}
+            - {key: voice_minutes,   label: "Fixed-line minutes",             group: Minutes,     better_if: higher, kind: numeric, weight: 0.35, scored: true}
+            - {key: validity_days,   label: "Validity (days)",                group: Validity,    better_if: higher, kind: numeric, weight: 0.15, scored: true}
+            - {key: cost_per_minute, label: "Price per minute (Bz)",          group: Value,       better_if: lower,  kind: numeric, weight: 0.20, scored: true}
+        OTT_SERIES:                       # series / movie streaming (OSN+, Starz Play, Shahid VIP ...)
+          catalogue_types: [series, ott_series]
+          parameters: &hbb_addon_price_validity
+            - {key: price,           label: "Price (OMR)",                    group: Price,       better_if: lower,  kind: numeric, weight: 0.70, scored: true}
+            - {key: validity_days,   label: "Validity (days)",                group: Validity,    better_if: higher, kind: numeric, weight: 0.30, scored: true}
+        OTT_SPORT:                        # sport streaming (TOD, Shahid Sport ...)
+          catalogue_types: [sport, ott_sport]
+          parameters: *hbb_addon_price_validity
+        GAMING:                           # gaming vouchers / services (PSN, ExitLag ...)
+          catalogue_types: [gaming, gaming_voucher, gaming_service]
+          parameters: *hbb_addon_price_validity
+        SECURITY:                         # security / parental control (Norton, SafeNet ...)
+          catalogue_types: [security]
+          parameters: *hbb_addon_price_validity
+        WIFI_COVERAGE:                    # mesh / fibre-to-the-room coverage
+          catalogue_types: [wifi_coverage, mesh]
+          parameters: *hbb_addon_price_validity
+      default_type:                       # any other sub type: same sub type with same sub type
+        parameters: *hbb_addon_price_validity

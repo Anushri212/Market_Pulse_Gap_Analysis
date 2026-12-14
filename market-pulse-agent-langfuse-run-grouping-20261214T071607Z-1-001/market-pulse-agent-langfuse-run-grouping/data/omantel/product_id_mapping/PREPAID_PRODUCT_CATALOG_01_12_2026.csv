@@ -1,0 +1,153 @@
+id,bundle_type,product_id,product_name,price,product_type,unit_in_mb,validity_in_days,type,units_minutes,units_sms,data,data_social,gcc_roaming_data_gb,intl_roaming_data_gb,other_roaming_minutes,entertainment_gb,gcc_roaming_minutes,min,min_flex,idd,offer_type,product_status,extra_benefits,intl_voice_minutes,local_voice_minutes,idd_minutes_coverage,roaming_minutes_coverage,roaming_data_coverage,sub_product_type
+81,Marhaba World,USG_1120530,Marhaba World 13Minutes to SUDAN,1,IDD,0,7,Addon,13,0,0,0,0,,,,0,0,0,13,ATL,active,,,,sudan,,,idd
+89,IDD,USG_1170580,IDD Bangladesh 100 Min 200 MB 30 Days 2 RO pack,2,IDD,204.8,30,Addon,200,0,0.2,0,0,,,,0,0,0,200,ATL,active,Includes 200MB night data (12AM-7AM); Unused minutes and data carried forward on auto-renewal,,,bangladesh,,,idd
+129,Unlimited Data,USG_1141690,Unlimited Data ? 24 Hours ? 3 OR,3,DATA,9999999.999,1,Addon,0,0,999999,0,0,,,,0,0,0,0,ATL,active,,,,,,,data
+88,Marhaba World,USG_1120390,Marhaba World 50Minutes to INDIA,1,IDD,0,7,Addon,50,0,0,0,0,,,,0,0,0,50,ATL,active,,,,india,,,idd
+50,Hayyak Plus,USG_1170600,New Hayyak 15 RO,15,COMBO,45056,30,Master,350,0,44,0,0,,,,0,350,0,0,ATL,inactive,,,,,,,data_voice_combo
+64,Hayyak Extra,USG_1150250,Hayyak Extra - 20% Extra Topup - 20 days,5,NV,0,20,Addon,0,0,0,0,0,,,,0,0,0,0,ATL,active,,,,,,,null
+109,Hayyak BTL Weekly,7859,10GB + 50 flexi min for 5 RO,5,COMBO,10240,7,Addon,50,0,10,0,0,,,,0,50,0,0,BTL,active,,,,,,,data_voice_combo
+111,Hayyak BTL,7869,Monthly 24GB and 350 Flexi minutes,12,COMBO,24576,28,Addon,350,0,24,0,0,,,,0,350,0,0,BTL,active,,,,,,,data_voice_combo
+118,Combo BTL Monthly,7849,RO6 - 13GB and 300 Minutes,6,COMBO,13312,28,Addon,300,0,13,0,0,,,,0,300,0,0,BTL,inactive,,,,,,,data_voice_combo
+158,Hayyak Plus,USG_1170500,Hayyak Plus 10,10,COMBO,24576,30,Master,200,0,24,0,0,,,,0,200,0,0,ATL,inactive,,,,,,,data_voice_combo
+134,Unlimited Data,USG_1141670,Unlimited Data ? 3 Hours ? 1 OR,1,DATA,9999999.999,0.125,Addon,0,0,999999,0,0,,,,0,0,0,0,ATL,active,,,,,,,data
+168,Marhaba World,USG_1120470,Marhaba World 15Minutes to QATAR,1,IDD,0,7,Addon,15,0,0,0,0,,,,0,0,0,15,ATL,active,,,,qatar,,,idd
+110,Combo BTL Monthly,7847,RO4 - 8GB and 200 Minutes,4,COMBO,8192,28,Addon,200,0,8,0,0,,,,0,200,0,0,BTL,inactive,,,,,,,data_voice_combo
+184,Combo BTL Monthly,8854,NBE_Prepaid_RO2_3GB_50MIN_28D,2,COMBO,3072,28,Addon,50,0,3,0,0,,,,0,50,0,0,BTL,active,,,,,,,data_voice_combo
+44,Combo BTL Monthly,7852,RO16 - 40GB and 1500 Minutes,16,COMBO,40960,28,Addon,1500,0,40,0,0,,,,0,1500,0,0,BTL,inactive,,,,,,,data_voice_combo
+70,Hayyak Plus,USG_1170780,Hayyak Plus 2,2,COMBO,1536,7,Master,35,0,1.5,0,0,,,,0,0,35,0,ATL,inactive,,,,,,,data_voice_combo
+90,Hayyak Voice,USG_1121080,Hayyak Voice Add-ons - 300 Min India,2,IDD,0,30,Addon,300,0,0,0,0,,,,0,0,0,300,ATL,active,,,,india,,,idd
+92,Marhaba World,USG_1120400,Marhaba World 50Minutes to PAKISTAN,1,IDD,0,7,Addon,50,0,0,0,0,,,,0,0,0,50,ATL,active,,,,pakistan,,,idd
+159,Data BTL Weekly,7856,10 GB Weekly for only RO 4,4,DATA,10240,7,Addon,0,0,10,0,0,,,,0,0,0,0,BTL,active,,,,,,,data
+47,Marhaba World,USG_1120510,Marhaba World 14Minutes to YEMEN,1,IDD,0,7,Addon,14,0,0,0,0,,,,0,0,0,14,ATL,active,,,,yemen,,,idd
+136,Hayyak Plus,USG_1170810,Hayyak Plus 6 old,6,COMBO,3072,28,Master,100,0,3,1.5,0,,,,0,0,100,0,ATL,inactive,,,,,,,data_voice_combo
+137,Hayyak Data,USG_1170530,Hayyak Data only 3 GB 5 RO Monthly,5,DATA,6144,28,Master,0,0,6,0,0,,,,0,0,0,0,ATL,active,,0,0,None,None,None,data
+162,Marhaba World,USG_1120380,Marhaba World 50Minutes to BANGLADESH,1,IDD,0,7,Addon,50,0,0,0,0,,,,0,0,0,50,ATL,active,,,,bangladesh,,,idd
+186,Combo BTL Monthly,8856,NBE_Prepaid_RO4_10GB_150MIN_28D,4,COMBO,10240,28,Addon,150,0,10,0,0,,,,0,150,0,0,BTL,active,,,,,,,data_voice_combo
+78,Hayyak,USG_1170860,Hayyak Long Validity - 12 weeks,15,COMBO,25600,84,Master,300,0,25,0,0,,,,0,300,0,0,ATL,active,,300,300,ibp,GCC Roaming,None,data_voice_combo
+138,MBB Day night,USG_1170040,MBB Day-night promotion - 5 days,1,DATA,400,30,Addon,0,0,0.39,0,0,,,,0,0,0,0,ATL,active,,,,,,,data
+145,Combo BTL Monthly,7848,RO5 - 20GB and 150 Local Minutes,5,COMBO,20480,28,Addon,150,0,20,0,0,,,,0,150,0,0,BTL,active,,,,,,,data_voice_combo
+149,MBB Day night,USG_1170090,MBB Day night promotion - 20 days,10,DATA,6144,30,Addon,0,0,6,0,0,,,,0,0,0,0,ATL,active,,,,,,,data
+191,Combo BTL Monthly,8861,NBE_Prepaid_RO12_30GB_500MIN_28D,12,COMBO,30720,28,Addon,500,0,30,0,0,,,,0,500,0,0,BTL,active,,,,,,,data_voice_combo
+175,Data Loan,USG_1140750,Data Loan - 50MB - 1 Day,0.2,DATA,51.2,1,Addon,0,0,0.05,0,0,,,,0,0,0,0,ATL,active,,,,,,,data_loan
+177,Hayyak Plus,USG_1171450,Hayyak Plus 5,5,COMBO,3584,28,Master,50,0,3.5,1.5,0,0,,,0,0,50,0,ATL,active,"Social Pass 2 (WhatsApp, X, Facebook, Snapchat, Instagram, YouTube); Data and minutes rollover when re-subscribing to the same plan within 3 days of expiry; Local Voice over Wi-Fi at no extra charge",50,50,ibp,GCC Roaming,None,data_voice_combo
+54,Combo BTL Monthly,7845,RO3 - 6GB and 100 Minutes,3,COMBO,6144,28,Addon,100,0,6,0,0,,,,0,100,0,0,BTL,inactive,,,,,,,data_voice_combo
+174,Hayyak Data,USG_1170520,Hayyak Data only 1.5 GB 3 RO Monthly,3,DATA,3072,28,Master,0,0,3,0,0,,,,0,0,0,0,ATL,active,,0,0,None,None,None,data
+45,Tourist,USG_1141430,Tourist Pack 1GB 1 Day,15,tourist,0,1,Master,0,0,0,0,0,,,,0,0,0,0,ATL,inactive,,,,,,,tourist
+120,Marhaba World,USG_1120450,Marhaba World 15Minutes to UAE,1,IDD,0,7,Addon,15,0,0,0,0,,,,0,0,0,15,ATL,active,,,,uae,,,idd
+95,UAE IDD,USG_1121390,UAE - 100 Minutes - Weekly Pack,1,IDD,0,7,Addon,100,0,0,0,0,,,,0,0,0,100,ATL,active,,,,uae,,,idd
+51,Combo BTL Monthly,7908,RO2 - 3GB and 50 Minutes,2,COMBO,3072,28,Addon,50,0,3,0,0,,,,0,50,0,0,BTL,inactive,,,,,,,data_voice_combo
+151,Hayyak,USG_1170740,Hayyak 7 OR,7,COMBO,10240,30,Master,175,0,10,0,0,,,,0,175,0,0,ATL,inactive,,,,,,,data_voice_combo
+67,Hayyak Data,USG_1140930,Hayyak 250 MB 0.500 Bz Daily,0.5,DATA,256,1,Addon,0,0,0.25,0,0,,,,0,0,0,0,ATL,active,,,,,,,data
+104,Jawazak,USG_1140280,Jawazak World 3Days,12,ROAMING,1024,3,Addon,0,0,1,0,,,,,,0,0,0,ATL,inactive,,,,,,,roaming
+141,Hayyak BTL,7863,Monthly 12GB and 150 Flexi minutes,7,COMBO,12288,28,Addon,150,0,12,0,0,,,,0,150,0,0,BTL,active,,,,,,,data_voice_combo
+61,Hayyak Voice,USG_1121350,Hayyak Voice Only,7,NV,0,28,Master,999999,0,0,0,0,,,,0,999999,0,0,ATL,active,,0,Unlimited,,GCC Roaming,None,voice
+77,Hayyak Plus,USG_1170790,Hayyak Plus 4,4,COMBO,2560,28,Master,50,0,2.5,0,0,,,,0,50,0,0,ATL,inactive,,,,,,,data_voice_combo
+132,Combo BTL Monthly,7842,RO1 - 1GB and 30 Minutes,1,COMBO,1024,28,Addon,30,0,1,0,0,,,,0,30,0,0,BTL,inactive,,,,,,,data_voice_combo
+188,Combo BTL Monthly,8858,NBE_Prepaid_RO6_15GB_300MIN_28D,6,COMBO,15360,28,Addon,300,0,15,0,0,,,,0,300,0,0,BTL,active,,,,,,,data_voice_combo
+76,UAE IDD,USG_1121410,UAE - 1500 Minutes - Monthly Pack,5,IDD,0,30,Addon,1500,0,0,0,0,,,,0,0,0,1500,ATL,active,,,,uae,,,idd
+100,Marhaba World,USG_1120560,Marhaba World 12Minutes to KENYA,1,IDD,0,7,Addon,12,0,0,0,0,,,,0,0,0,12,ATL,active,,,,kenya,,,idd
+84,Hayyak BTL,7866,Monthly 18GB and 250 Flexi minutes,10,COMBO,18432,28,Addon,250,0,18,0,0,,,,0,250,0,0,BTL,active,,,,,,,data_voice_combo
+105,Jawazak,USG_1170550,Jawazak In-Flight,5,ROAMING,9999999.999,1,Addon,0,0,999999,0,,,,,,0,0,0,ATL,active,,,,,,,roaming
+128,Monthly Data,USG_1141560,Monthly 500 MB Auto Renewal Plan,1,DATA,512,30,Addon,0,0,0.5,0,0,,,,0,0,0,0,ATL,active,,,,,,,data
+171,Hayyak Talk,USG_1150100,Hayyak Talk 3 OR,3,NV,0,15,Addon,0,0,0,0,0,,,,0,0,0,0,ATL,active,"Talk-time credit worth OMR 9 for OMR 3 subscription (local voice and local SMS only, 15 days)",,,,,,null
+131,Hayyak Flex,USG_1170720,Hayyak Flex 5 OR,5,COMBO,1536,30,Master,300,0,1.5,0,0,,,,0,0,300,0,ATL,active,,300,300,,GCC Roaming,None,data_voice_combo
+155,Hayyak Plus,USG_1170830,Hayyak Plus 12,12,COMBO,18432,28,Master,350,0,18,0,0,0,,,0,0,350,0,ATL,active,,350,350,,GCC Roaming,None,data_voice_combo
+74,Marhaba World,USG_1120460,Marhaba World 15Minutes to SAUDI ARABIA,1,IDD,0,7,Addon,15,0,0,0,0,,,,0,0,0,15,ATL,active,,,,saudi arabia,,,idd
+112,Hayyak Data,USG_1170750,Hayyak Data only 150 GB 25 RO bundle,25,DATA,153600,28,Master,0,0,150,0,0,,,,0,0,0,0,ATL,active,,0,0,None,None,None,data
+121,Hayyak BTL,7873,Monthly 30GB and 450 Flexi minutes,15,COMBO,30720,28,Addon,450,0,30,0,0,,,,0,450,0,0,BTL,active,,,,,,,data_voice_combo
+187,Combo BTL Monthly,8857,NBE_Prepaid_RO5_12GB_200MIN_28D,5,COMBO,12288,28,Addon,200,0,12,0,0,,,,0,200,0,0,BTL,active,,,,,,,data_voice_combo
+43,Tourist,USG_1170870,Tourist-5,5,tourist,6144,10,Master,50,0,6,0,0,,,,0,50,0,0,ATL,active,Free 1GB local data for 1 day on SIM activation; Tourist SIM valid 30 days from activation,0,50,None,GCC Roaming,None,tourist
+62,Hayyak Plus,USG_1170800,Hayyak Plus 5 old,5,COMBO,8192,7,Master,50,0,8,0,0,,,,0,0,50,0,ATL,inactive,,,,,,,data_voice_combo
+108,Combo BTL Monthly,7851,RO12 - 28GB and 500 Minutes,12,COMBO,28672,28,Addon,500,0,28,0,0,,,,0,500,0,0,BTL,inactive,,,,,,,data_voice_combo
+154,Hayyak Plus,USG_1171010,Hayyak Plus 10 old,10,COMBO,12288,28,Master,250,0,12,0,0,,,,0,0,250,0,ATL,inactive,,,,,,,data_voice_combo
+48,Data BTL Weekly,7865,20 GB Weekly for only RO 8,8,DATA,20480,7,Addon,0,0,20,0,0,,,,0,0,0,0,BTL,active,,,,,,,data
+125,UAE IDD,USG_1120920,UAE Etisalat 1 Day Pack,1,IDD,9999999.999,1,Addon,0,0,999999,0,0,,,,0,0,0,0,ATL,active,,,,,,,idd
+164,Jawazak,USG_1170910,Jawazak World 7Days - 2 GB - 15 OMR,15,ROAMING,2048,7,Addon,15,0,2,0,,,,,,15,0,0,ATL,inactive,,,,,,,roaming
+42,Monthly Data,USG_1140430,Monthly 2GB Auto Renewal Plan,5,DATA,2048,30,Addon,0,0,2,0,0,,,,0,0,0,0,ATL,active,,,,,,,data
+55,Hayyak Plus,USG_1171030,Hayyak Plus 20,20,COMBO,34816,28,Master,650,0,34,0,0,,,,0,0,650,0,ATL,inactive,,,,,,,data_voice_combo
+60,Hayyak Plus,USG_1171020,Hayyak Plus 15,15,COMBO,22528,28,Master,450,0,22,0,0,,,,0,0,450,0,ATL,inactive,,,,,,,data_voice_combo
+83,Hayyak Voice,USG_1110190,Hayyak Plus Unlimited National Voice 2 RO Weekly,2,NV,0,7,Addon,999999,0,0,0,0,,,,0,999999,0,0,ATL,active,,,,,,,voice
+65,Hayyak Plus,USG_1170470,Hayyak Plus 3 RO Weekly,3,COMBO,2048,7,Master,50,0,2,0,0,0,,,0,50,0,0,ATL,active,,0,50,None,GCC Roaming,None,data_voice_combo
+93,IDD,USG_1170560,IDD India 200 Min 200 MB 30 Days 2 RO pack,2,IDD,204.8,30,Addon,200,0,0.2,0,0,,,,0,0,0,200,ATL,active,Includes 200MB night data (12AM-7AM); Unused minutes and data carried forward on auto-renewal,,,india,,,idd
+119,MBB Data,USG_1140830,MBB 100 MB Daily - 200 Bz,0.2,DATA,102.4,1,Addon,0,0,0.1,0,0,,,,0,0,0,0,ATL,active,,,,,,,data
+73,Jawazak,USG_1170920,Jawazak World 30Days - 4 GB - 24 OMR,24,ROAMING,4096,30,Addon,30,0,4,0,,,,,,30,0,0,ATL,inactive,,,,,,,roaming
+160,Data BTL Weekly,7862,18 GB Weekly for only RO 7,7,DATA,18432,7,Addon,0,0,18,0,0,,,,0,0,0,0,BTL,active,,,,,,,data
+57,MBB Data,USG_1140080,MBB 50MB Daily,0.2,DATA,51.2,1,Addon,0,0,0.05,0,0,,,,0,0,0,0,ATL,active,,,,,,,data
+163,Jawazak,USG_1170390,Jawazak GCC 7 days - 10 OR,10,ROAMING,4096,7,Addon,30,0,4,0,,,,,,30,0,0,ATL,inactive,,,,,,,roaming
+170,National Voice,USG_1121450,Monthly 50 National Minutes plan- 28 days,1,NV,0,28,Addon,50,0,0,0,0,,,,0,50,0,0,ATL,active,,,,,,,voice
+58,UAE IDD,USG_1121400,UAE - Unlimited - Weekly Pack,3,IDD,0,7,Addon,999999,0,0,0,0,,,,0,0,0,999999,ATL,active,,,,uae,,,idd
+85,Hayyak Plus,USG_1170820,Hayyak Plus 9,9,COMBO,8192,28,Master,250,0,8,2,0,0,,,0,0,250,0,ATL,active,,250,250,,GCC Roaming,None,data_voice_combo
+140,Hayyak Plus,USG_1170590,New Hayyak Monthly 3 RO,3,COMBO,4608,30,Master,15,0,4.5,0,0,0,,,0,15,0,0,ATL,active,,0,15,None,GCC Roaming,None,data_voice_combo
+192,Combo BTL Monthly,8862,NBE_Prepaid_RO16_40GB_1500MIN_28D,16,COMBO,40960,28,Addon,1500,0,40,0,0,,,,0,1500,0,0,BTL,active,,,,,,,data_voice_combo
+52,MBB Data,USG_1140510,MBB 50MB Monthly Auto Renewal Plan,0.5,DATA,51.2,30,Addon,0,0,0.05,0,0,,,,0,0,0,0,ATL,active,,,,,,,data
+68,National Voice,USG_1121460,Monthly 150 National Minutes plan- 28 days,2,NV,0,28,Addon,150,0,0,0,0,,,,0,150,0,0,ATL,active,,,,,,,voice
+75,SMS Pack,USG_1130010,100 SMS Pack,0.75,SMS,0,30,Addon,0,100,0,0,0,,,,0,0,0,0,ATL,active,,,,,,,sms
+97,Data BTL Weekly,7858,12 GB Weekly for only RO 5,5,DATA,12288,7,Addon,0,0,12,0,0,,,,0,0,0,0,BTL,active,,,,,,,data
+142,UAE IDD,USG_1120940,UAE Etisalat 30 Days Pack,5,IDD,0,30,Addon,500,0,0,0,0,,,,0,0,0,500,ATL,active,,,,,,,idd
+153,Hayyak,USG_1140950,Hayyak 2 GB 2 RO 2 Days,2,DATA,2048,2,Addon,0,0,2,0,0,,,,0,0,0,0,ATL,active,,,,,,,data
+165,Data BTL Monthly,7843,RO1 - 10GB Data,1,DATA,10240,28,Addon,0,0,10,0,0,,,,0,0,0,0,BTL,active,,,,,,,data
+193,Combo BTL Monthly,8863,NBE_Prepaid_RO24_80GB_2000MIN_28D,24,COMBO,81920,28,Addon,2000,0,80,0,0,,,,0,2000,0,0,BTL,active,,,,,,,data_voice_combo
+56,Hayyak Voice,USG_1121090,Hayyak Voice Add-ons - 100 Min Pakistan,2,IDD,0,30,Addon,100,0,0,0,0,,,,0,0,0,100,ATL,active,,,,pakistan,,,idd
+102,Hayyak Plus,USG_1171000,Hayyak Plus 7,7,COMBO,7168,28,Master,150,0,7,0,0,,,,0,0,150,0,ATL,inactive,,,,,,,data_voice_combo
+122,MBB Data,USG_1140840,MBB 2 GB Weekly - 3 RO,3,DATA,2048,7,Addon,0,0,2,0,0,,,,0,0,0,0,ATL,active,,,,,,,data
+49,Marhaba World,USG_1120500,Marhaba World 17Minutes to EGYPT,1,IDD,0,7,Addon,17,0,0,0,0,,,,0,0,0,17,ATL,active,,,,egypt,,,idd
+169,MBB Data,USG_1140420,Weekly 1GB Auto Renewal Plan,3,DATA,1024,7,Addon,0,0,1,0,0,,,,0,0,0,0,ATL,active,,,,,,,data
+98,Data BTL Weekly,7854,5GB Weekly for only RO 2,2,DATA,5120,7,Addon,0,0,5,0,0,,,,0,0,0,0,BTL,active,,,,,,,data
+106,Marhaba World,USG_1120420,Marhaba World 14Minutes to SRI LANKA,1,IDD,0,7,Addon,14,0,0,0,0,,,,0,0,0,14,ATL,active,,,,sri lanka,,,idd
+166,Hayyak Voice,USG_1121070,Hayyak Voice Add-ons - 300 Min Bangladesh,2,IDD,0,30,Addon,300,0,0,0,0,,,,0,0,0,300,ATL,active,,,,bangladesh,,,idd
+176,Hayyak Plus,USG_1171440,Hayyak Plus 3,3,COMBO,2560,7,Master,35,0,2.5,0,0,0,,,0,0,35,0,ATL,active,Data and minutes rollover when re-subscribing to the same plan within 3 days of expiry; Local Voice over Wi-Fi at no extra charge,35,35,ibp,GCC Roaming,None,data_voice_combo
+107,Data Loan,USG_1140760,Data Loan - 1GB - 1 Day,1,DATA,1024,1,Addon,0,0,1,0,0,,,,0,0,0,0,ATL,active,,,,,,,data_loan
+130,Hayyak BTL,7857,Monthly 5.5GB and 50 Flexi minutes,4,COMBO,5632,28,Addon,50,0,5.5,0,0,,,,0,50,0,0,BTL,active,,,,,,,data_voice_combo
+96,Hayyak BTL,7875,Monthly 50GB and 650 flexi minutes,20,COMBO,51200,28,Addon,650,0,50,0,0,,,,0,650,0,0,BTL,active,,,,,,,data_voice_combo
+167,MBB Data,USG_1140520,MBB 300MB Monthly Auto Renewal Plan,2,DATA,307.2,30,Addon,0,0,0.3,0,0,,,,0,0,0,0,ATL,active,,,,,,,data
+63,Hayyak Data,USG_1170540,Hayyak Data only 7 GB 10 RO Monthly,10,DATA,14336,28,Master,0,0,14,0,0,,,,0,0,0,0,ATL,active,,0,0,None,None,None,data
+99,Data BTL Weekly,7855,7 GB Weekly for only RO 3,3,DATA,7168,7,Addon,0,0,7,0,0,,,,0,0,0,0,BTL,active,,,,,,,data
+161,Hayyak Plus,USG_1141130,Hayyak Plus MBB 5GB,5,DATA,5120,30,Addon,0,0,5,0,0,,,,0,0,0,0,ATL,active,,,,,,,data
+185,Combo BTL Monthly,8855,NBE_Prepaid_RO3_6GB_100MIN_28D,3,COMBO,6144,28,Addon,100,0,6,0,0,,,,0,100,0,0,BTL,active,,,,,,,data_voice_combo
+103,Hayyak,USG_1140960,Hayyak 3 GB 7 RO Monthly,7,DATA,3072,30,Addon,0,0,3,0,0,,,,0,0,0,0,ATL,active,,,,,,,data
+133,Hayyak Extra,USG_1150260,Hayyak Extra - 25% Extra Topup - 30 days,10,NV,0,30,Addon,0,0,0,0,0,,,,0,0,0,0,ATL,active,,,,,,,null
+135,Combo BTL Monthly,7850,RO8 - 16GB and 400 Minutes,8,COMBO,16384,28,Addon,400,0,16,0,0,,,,0,400,0,0,BTL,inactive,,,,,,,data_voice_combo
+139,Data Loan,USG_1140770,Data Loan - 1GB - 7 Days,3,DATA,1024,7,Addon,0,0,1,0,0,,,,0,0,0,0,ATL,active,,,,,,,data_loan
+147,IDD,USG_1170570,IDD Pakistan 100 Min 200 MB 30 Days 2 RO pack,2,IDD,204.8,30,Addon,100,0,0.2,0,0,,,,0,0,0,100,ATL,active,Includes 200MB night data (12AM-7AM); Unused minutes and data carried forward on auto-renewal,,,pakistan,,,idd
+179,Hayyak Plus,USG_1171470,Hayyak Plus 8,8,COMBO,8192,28,Master,150,0,8,3,1,0,,,20,0,150,0,ATL,active,"Social Pass 2 (WhatsApp, X, Facebook, Snapchat, Instagram, YouTube); Data and minutes rollover when re-subscribing to the same plan within 3 days of expiry; Local Voice over Wi-Fi at no extra charge",150,150,ibp,GCC Roaming,GCC Roaming,data_voice_combo
+69,Jawazak,USG_1170380,Jawazak GCC 3 days - 7 OR,6,ROAMING,2048,3,Addon,15,0,2,0,,,,,,15,0,0,ATL,inactive,,,,,,,roaming
+79,Combo BTL Monthly,7841,RO1 - 1.5GB and 15 Minutes,1,COMBO,1536,28,Addon,15,0,1.5,0,0,,,,0,15,0,0,BTL,inactive,,,,,,,data_voice_combo
+114,Hayyak Extra,USG_1150240,Hayyak Extra - 15% Extra Topup - 15 days,3,NV,0,15,Addon,0,0,0,0,0,,,,0,0,0,0,ATL,active,,,,,,,null
+127,Jawazak,USG_1141450,Jawazak GCC 1GB - 1Day - 4 OMR,4,ROAMING,1024,1,Addon,0,0,1,0,,,,,,0,0,0,ATL,inactive,,,,,,,roaming
+190,Combo BTL Monthly,8860,NBE_Prepaid_RO8_20GB_400MIN_28D,8,COMBO,20480,28,Addon,400,0,20,0,0,,,,0,400,0,0,BTL,active,,,,,,,data_voice_combo
+124,Tourist,USG_1170880,Tourist-10,10,tourist,15360,14,Master,75,0,15,0,0,,,,0,75,0,0,ATL,active,Free 1GB local data for 1 day on SIM activation; Tourist SIM valid 30 days from activation,0,75,None,GCC Roaming,None,tourist
+59,Hayyak,USG_1170730,Hayyak 5 OR,5,COMBO,6144,30,Master,50,0,6,0,0,,,,0,50,0,0,ATL,active,,0,50,None,GCC Roaming,None,data_voice_combo
+113,MBB Day night,USG_1170080,MBB Day night promotion - 15 days,5,DATA,3072,30,Addon,0,0,3,0,0,,,,0,0,0,0,ATL,active,,,,,,,data
+156,Marhaba World,USG_1120550,Marhaba World 6Minutes to  MOROCCO,1,IDD,0,7,Addon,6,0,0,0,0,,,,0,0,0,6,ATL,active,,,,morocco,,,idd
+157,Data BTL Weekly,7868,25 GB Weekly for only RO 10,10,DATA,25600,7,Addon,0,0,25,0,0,,,,0,0,0,0,BTL,active,,,,,,,data
+189,Combo BTL Monthly,8859,NBE_Prepaid_RO7_17GB_350MIN_28D,7,COMBO,17408,28,Addon,350,0,17,0,0,,,,0,350,0,0,BTL,active,,,,,,,data_voice_combo
+82,Marhaba World,USG_1120520,Marhaba World 8Minutes to  TANZANIA,1,IDD,0,7,Addon,8,0,0,0,0,,,,0,0,0,8,ATL,active,,,,tanzania,,,idd
+143,Marhaba World,USG_1120540,Marhaba World 13Minutes to IRAN,1,IDD,0,7,Addon,13,0,0,0,0,,,,0,0,0,13,ATL,active,,,,iran,,,idd
+172,Hayyak Liberty,USG_1110010,Hayyak Liberty Weekly,0.5,NV,0,7,Addon,0,0,0,0,0,,,,0,0,0,0,ATL,active,Omantel-to-Omantel mobile and fixed calls at 89 Bz per call (calls end after 60 min),,,,,,null
+173,MBB Data,USG_1140010,MBB 1GB Daily,1,DATA,1024,1,Addon,0,0,1,0,0,,,,0,0,0,0,ATL,active,,,,,,,data
+101,Combo BTL Monthly,7853,RO24 - 80GB and 2000 Minutes,24,COMBO,81920,28,Addon,2000,0,80,0,0,,,,0,2000,0,0,BTL,inactive,,,,,,,data_voice_combo
+181,Hayyak Plus,USG_1171490,Hayyak Plus 13,13,COMBO,18432,28,Master,350,0,18,6,1,0,,,20,0,350,0,ATL,active,"GCC Roaming Pass: 1GB data + 20 roaming min; Social Pass 1 (WhatsApp, X, Facebook, Snapchat, Instagram); Data and minutes rollover when re-subscribing to the same plan within 3 days of expiry; Local Voice over Wi-Fi at no extra charge",350,350,ibp,GCC Roaming,GCC Roaming,data_voice_combo
+115,Data BTL Monthly,7846,RO3 - 15GB Data,3,DATA,15360,28,Addon,0,0,15,0,0,,,,0,0,0,0,BTL,active,,,,,,,data
+117,Hayyak Plus,USG_1170840,Hayyak Plus 18,18,COMBO,30720,28,Master,600,0,30,0,0,0,,,0,0,600,0,ATL,active,,600,600,,GCC Roaming,None,data_voice_combo
+72,National Voice,USG_1121470,Monthly 300 National Minutes plan- 28 days,3,NV,0,28,Addon,300,0,0,0,0,,,,0,300,0,0,ATL,active,,,,,,,voice
+87,Marhaba World,USG_1120480,Marhaba World 15Minutes to KUWAIT,1,IDD,0,7,Addon,15,0,0,0,0,,,,0,0,0,15,ATL,active,,,,kuwait,,,idd
+116,Data BTL Weekly,7861,15 GB Weekly for only RO 6,6,DATA,15360,7,Addon,0,0,15,0,0,,,,0,0,0,0,BTL,active,,,,,,,data
+46,Marhaba World,USG_1120440,Marhaba World 11Minutes to ETHIOPIA,1,IDD,0,7,Addon,11,0,0,0,0,,,,0,0,0,11,ATL,active,,,,ethiopia,,,idd
+146,Night Data,USG_1141680,10GB Night Data ? 7 Days ? 2 OR,2,DATA,10240,7,Addon,0,0,10,0,0,,,,0,0,0,0,ATL,active,,,,,,,night_data
+66,Tourist,USG_1170890,Tourist-Unlimited,20,tourist,9999999.999,14,Master,100,0,999999,0,0,,,,0,100,0,0,ATL,active,Free 1GB local data for 1 day on SIM activation; Tourist SIM valid 30 days from activation,0,100,None,GCC Roaming,None,tourist
+91,IDD Voucher,USG_1120010,IDD Voucher - Standard,1,NV,0,7,Addon,35,0,0,0,0,,,,0,0,35,0,ATL,active,"35 min usable for national calls and calls to India, Pakistan, Bangladesh",,,ibp,,,voice
+150,MBB Data,USG_1141600,MBB 2GB Daily,1.5,DATA,2048,1,Addon,0,0,2,0,0,,,,0,0,0,0,ATL,active,,,,,,,data
+80,Marhaba World,USG_1120410,Marhaba World 30Minutes to INDONESIA,1,IDD,0,7,Addon,30,0,0,0,0,,,,0,0,0,30,ATL,active,,,,indonesia,,,idd
+86,National Voice,USG_1121440,Weekly 50 National Minutes plan ? 7 days,0.5,NV,0,7,Addon,50,0,0,0,0,,,,0,50,0,0,ATL,active,,,,,,,voice
+123,MBB Day night,USG_1170070,MBB Day night promotion - 10 days,3,DATA,1500,30,Addon,0,0,1.46,0,0,,,,0,0,0,0,ATL,active,,,,,,,data
+53,Marhaba World,USG_1120490,Marhaba World 15Minutes to BAHRAIN,1,IDD,0,7,Addon,15,0,0,0,0,,,,0,0,0,15,ATL,active,,,,bahrain,,,idd
+94,Data BTL Monthly,7839,RO1 - 5GB Data,1,DATA,5120,28,Addon,0,0,5,0,0,,,,0,0,0,0,BTL,active,,,,,,,data
+126,Data BTL Daily,7910,Daily 2GB for RO 1.5 only,1.5,DATA,2048,1,Addon,0,0,2,0,0,,,,0,0,0,0,BTL,active,,,,,,,data
+183,Hayyak Plus,USG_1171510,Hayyak Plus 21,21,COMBO,40960,28,Master,650,0,40,20,2,0,,,30,0,650,0,ATL,active,"GCC Roaming Pass: 2GB data + 30 roaming min; Social Pass 1 (WhatsApp, X, Facebook, Snapchat, Instagram); Data and minutes rollover when re-subscribing to the same plan within 3 days of expiry; Local Voice over Wi-Fi at no extra charge",650,650,ibp,GCC Roaming,GCC Roaming,data_voice_combo
+71,SMS Pack,USG_1130020,250 SMS Pack,1.75,SMS,0,30,Addon,0,250,0,0,0,,,,0,0,0,0,ATL,active,,,,,,,sms
+178,Hayyak Plus,USG_1171460,Hayyak Plus 6,6,COMBO,10240,7,Master,50,0,10,0,0,0,,,0,0,50,0,ATL,active,Data and minutes rollover when re-subscribing to the same plan within 3 days of expiry; Local Voice over Wi-Fi at no extra charge,50,50,ibp,GCC Roaming,None,data_voice_combo
+180,Hayyak Plus,USG_1171480,Hayyak Plus 11,11,COMBO,12288,28,Master,250,0,12,4,1,0,,,20,0,250,0,ATL,active,"GCC Roaming Pass: 1GB data + 20 roaming min; Social Pass 2 (WhatsApp, X, Facebook, Snapchat, Instagram, YouTube); Data and minutes rollover when re-subscribing to the same plan within 3 days of expiry; Local Voice over Wi-Fi at no extra charge",250,250,ibp,GCC Roaming,GCC Roaming,data_voice_combo
+182,Hayyak Plus,USG_1171500,Hayyak Plus 16,16,COMBO,23552,28,Master,450,0,23,10,2,0,,,30,0,450,0,ATL,active,"GCC Roaming Pass: 2GB data + 30 roaming min; Social Pass 1 (WhatsApp, X, Facebook, Snapchat, Instagram); Data and minutes rollover when re-subscribing to the same plan within 3 days of expiry; Local Voice over Wi-Fi at no extra charge",450,450,ibp,GCC Roaming,GCC Roaming,data_voice_combo
+144,Jawazak,USG_1141650,Jawazak UAE  -Unlimited Daily,2,ROAMING,9999999.999,1,Addon,0,0,999999,0,,,,,,0,0,0,ATL,active,,,,,,,roaming
+148,Marhaba World,USG_1120430,Marhaba World 15Minutes to PHILIPPINES,1,IDD,0,7,Addon,15,0,0,0,0,,,,0,0,0,15,ATL,active,,,,philippines,,,idd
+152,Jawazak UAE,USG_1141660,Jawazak UAE - Unlimited Weekly,5,ROAMING,9999999.999,7,Addon,0,0,999999,0,,,,,,0,0,0,ATL,active,,,,,,,roaming

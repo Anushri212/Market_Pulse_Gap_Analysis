@@ -1,0 +1,148 @@
+      <sc-if value="{{ isCompare }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:16px">
+
+          <sc-if value="{{ catMissing }}" hint-placeholder-val="{{ false }}">
+            <div style="background:var(--surface-0);border:1px solid var(--line-100);border-radius:8px;box-shadow:0 1px 3px rgba(18,32,63,0.08);padding:20px">
+              <x-import component-from-global-scope="Ds6DONEUIDesignSystem_2f2b31.EmptyState" title="{{ catMissingTitle }}" message="{{ catMissingMsg }}" hint-size="100%,200px"></x-import>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ catReady }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;flex-direction:column;gap:16px">
+
+            <div style="background:var(--surface-0);border:1px solid var(--line-100);border-radius:8px;box-shadow:0 1px 3px rgba(18,32,63,0.08);padding:20px;min-width:0">
+              <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px">
+                <div style="min-width:0;flex:1">
+                  <h3 style="margin:0;font-size:14px;font-weight:600;color:var(--ink-900)">Find products</h3>
+                  <p style="margin:2px 0 0;font-size:11px;color:var(--ink-600);line-height:16px">Catalogue: {{ catHeaderNote }}</p>
+                </div>
+                <x-import component-from-global-scope="Ds6DONEUIDesignSystem_2f2b31.Tabs" items="{{ ptabItems }}" value="{{ ptab }}" on-change="{{ setPtab }}" variant="segmented" hint-size="auto,32px"></x-import>
+
+              </div>
+
+              <sc-if value="{{ isSearchTab }}" hint-placeholder-val="{{ false }}">
+                <div style="margin-bottom:14px">
+                  <x-import component-from-global-scope="Ds6DONEUIDesignSystem_2f2b31.InputField" label="Product name" placeholder="e.g. Hayyak, RED, Daily" value="{{ cq }}" on-change="{{ setCq }}" hint-size="100%,62px"></x-import>
+                  <p style="margin:6px 0 0;font-size:11px;color:var(--ink-600);line-height:16px">{{ searchHint }}</p>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{ isTreeTab }}" hint-placeholder-val="{{ true }}">
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px;padding:10px 12px;background:#F7F9FC;border:1px solid var(--line-100);border-radius:var(--radius-sm)">
+                  <span style="font-size:10px;letter-spacing:0.04em;text-transform:uppercase;color:var(--ink-400);margin-right:4px">Filters · shared by Competitor and Omantel</span>
+                  <sc-if value="{{ hasChips }}" hint-placeholder-val="{{ false }}">
+                    <sc-for list="{{ chipList }}" as="ch" hint-placeholder-count="0">
+                      <span style="display:inline-flex;align-items:center;gap:6px;font-size:11px;line-height:16px;padding:3px 4px 3px 10px;border-radius:var(--radius-pill);background:{{ ch.bg }};color:{{ ch.fg }};border:1px solid {{ ch.border }}">{{ ch.label }}<span sc-camel-on-click="{{ ch.clear }}" style="cursor:pointer;width:16px;height:16px;line-height:16px;text-align:center;border-radius:50%;background:rgba(18,32,63,0.08)">✕</span></span>
+                    </sc-for>
+                    <x-import component-from-global-scope="Ds6DONEUIDesignSystem_2f2b31.TextButton" on-click="{{ resetTree }}" hint-size="auto,20px">Clear all</x-import>
+                  </sc-if>
+                  <sc-if value="{{ noChips }}" hint-placeholder-val="{{ false }}">
+                    <span style="font-size:11px;color:var(--ink-600)">No filters yet: every product is listed. Click + next to a line type (Prepaid, Postpaid, Home Broadband) on the left to narrow the list; the same filters apply when you switch tabs.</span>
+                  </sc-if>
+                </div>
+              </sc-if>
+
+              <div style="display:grid;grid-template-columns:{{ gridCols }};gap:16px;align-items:start">
+
+                <sc-if value="{{ isTreeOpen }}" hint-placeholder-val="{{ false }}">
+                <div style="border:1px solid var(--line-100);border-radius:var(--radius-sm);padding:6px 0 8px;max-height:520px;overflow-y:auto;min-width:0">
+                  <sc-for list="{{ treeRows }}" as="t" hint-placeholder-count="6">
+                    <div sc-camel-on-click="{{ t.toggle }}" style="display:flex;align-items:center;gap:8px;padding:6px 12px 6px {{ t.pad }}px;cursor:{{ t.cursor }};background:{{ t.bg }};border-left:3px solid {{ t.edge }}" style-hover="background:var(--primary-50)">
+                      <span style="display:{{ t.iconShow }};flex:none;align-items:center;justify-content:center;width:16px;height:16px;border:1px solid {{ t.iconBorder }};border-radius:var(--radius-sm);background:{{ t.iconBg }};color:{{ t.iconFg }};font-size:12px;font-weight:600;line-height:1">{{ t.icon }}</span>
+                      <span style="flex:1;min-width:0;font-size:{{ t.size }}px;font-weight:{{ t.weight }};letter-spacing:{{ t.track }};text-transform:{{ t.caps }};color:{{ t.fg }};line-height:16px">{{ t.label }}</span>
+                      <span style="font-size:10px;font-variant-numeric:tabular-nums;color:var(--ink-600);background:{{ t.pillBg }};border-radius:var(--radius-pill);padding:0 7px;line-height:16px;white-space:nowrap">{{ t.count }}</span>
+                    </div>
+                  </sc-for>
+                </div>
+                </sc-if>
+
+                <div style="min-width:0">
+                  <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap">
+                    <span style="font-size:12px;font-weight:600;color:var(--ink-900)">{{ pickerCount }}</span>
+                    <div style="flex:1"></div>
+                    <span style="font-size:11px;font-weight:600;color:var(--primary-600)">{{ selCount }}</span>
+                    <x-import component-from-global-scope="Ds6DONEUIDesignSystem_2f2b31.TextButton" on-click="{{ clearSelection }}" hint-size="auto,20px">Clear selection</x-import>
+                  </div>
+                  <sc-if value="{{ pickerNone }}" hint-placeholder-val="{{ false }}">
+                    <div style="padding:28px 16px;font-size:12px;color:var(--ink-600);text-align:center;border:1px dashed var(--line-200);border-radius:var(--radius-sm)">{{ pickerNoneMsg }}</div>
+                  </sc-if>
+                  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;max-height:520px;overflow-y:auto;padding:2px">
+                    <sc-for list="{{ pickerRows }}" as="p" hint-placeholder-count="8">
+                      <div sc-camel-on-click="{{ p.toggle }}" style="position:relative;min-width:0;border:1px solid {{ p.boxBorder }};border-left:4px solid {{ p.bar }};border-radius:var(--radius-md);background:{{ p.bg }};padding:12px 12px 10px 12px;cursor:pointer" style-hover="border-color:var(--primary-500)">
+                        <div style="display:flex;gap:10px;align-items:flex-start">
+                          <span style="flex:none;margin-top:1px;width:16px;height:16px;border-radius:3px;border:1px solid {{ p.boxBorder }};background:{{ p.boxBg }};color:#fff;font-size:11px;line-height:14px;text-align:center">{{ p.mark }}</span>
+                          <div style="min-width:0;flex:1;padding-right:6px">
+                            <div style="font-size:12px;font-weight:600;color:var(--ink-900);line-height:16px">{{ p.plan }}</div>
+                            <div style="font-size:10px;color:var(--ink-600);line-height:14px;margin-top:4px">{{ p.meta }}</div>
+                          </div>
+                        </div>
+                        <span style="position:absolute;top:8px;right:8px;font-size:10px;font-weight:600;color:{{ p.tagFg }};background:{{ p.tagBg }};border-radius:var(--radius-pill);padding:0 7px;line-height:16px">{{ p.tag }}</span>
+                      </div>
+                    </sc-for>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <div style="background:var(--surface-0);border:1px solid var(--line-100);border-radius:8px;box-shadow:0 1px 3px rgba(18,32,63,0.08);padding:20px;min-width:0">
+              <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap">
+                <div style="min-width:0;flex:1">
+                  <h3 style="margin:0;font-size:14px;font-weight:600;color:var(--ink-900)">Comparison</h3>
+                  <p style="margin:2px 0 0;font-size:11px;color:var(--ink-600);line-height:16px">Values exactly as listed in the catalogue. Products are compared within one line type. Orange dots mark attributes where the selected products differ.</p>
+                </div>
+                <x-import component-from-global-scope="Ds6DONEUIDesignSystem_2f2b31.Tabs" items="{{ cviewItems }}" value="{{ cview }}" on-change="{{ setCview }}" variant="segmented" hint-size="auto,32px"></x-import>
+                
+              </div>
+
+              <sc-if value="{{ hasCompareNote }}" hint-placeholder-val="{{ false }}">
+                <div style="margin-bottom:12px;padding:8px 12px;border-radius:var(--radius-sm);background:var(--alert-bg);font-size:11px;color:#A05C00">{{ compareNote }}</div>
+              </sc-if>
+
+              <sc-if value="{{ compareEmpty }}" hint-placeholder-val="{{ true }}">
+                <x-import component-from-global-scope="Ds6DONEUIDesignSystem_2f2b31.EmptyState" title="No products selected yet" message="Tick products on the left, under a branch of the filter tree or from a name search, to build a side-by-side table." hint-size="100%,200px"></x-import>
+              </sc-if>
+
+              <sc-if value="{{ compareReady }}" hint-placeholder-val="{{ false }}">
+                <div style="overflow-x:auto;border:1px solid var(--line-100);border-radius:var(--radius-sm)">
+                  <sc-raw-table style="width:100%;border-collapse:collapse;font-size:12px">
+                    <sc-raw-thead>
+                      <sc-raw-tr>
+                        <sc-raw-th style="text-align:left;padding:12px 14px;background:var(--primary-50);border-bottom:1px solid var(--line-200);color:var(--ink-700);font-weight:600;min-width:180px;position:sticky;left:0;z-index:2">Attribute</sc-raw-th>
+                        <sc-for list="{{ compareCols }}" as="col" hint-placeholder-count="3">
+                          <sc-raw-th style="border-top:3px solid {{ col.brand }};text-align:left;padding:12px 14px;background:var(--primary-50);border-bottom:1px solid var(--line-200);border-left:1px solid var(--line-100);min-width:200px;vertical-align:top">
+                            <div style="font-size:12px;font-weight:600;color:var(--ink-900);line-height:16px">{{ col.plan }}</div>
+                            <div style="font-size:10px;color:var(--ink-600);line-height:14px">{{ col.meta }}</div>
+                            <span sc-camel-on-click="{{ col.remove }}" style="display:inline-block;margin-top:6px;font-size:10px;font-weight:600;color:var(--danger);cursor:pointer">Remove</span>
+                          </sc-raw-th>
+                        </sc-for>
+                      </sc-raw-tr>
+                    </sc-raw-thead>
+                    <sc-raw-tbody>
+                      <sc-for list="{{ compareGroups }}" as="g" hint-placeholder-count="4">
+                        <sc-raw-tr>
+                          <sc-raw-td colspan="{{ compareSpan }}" style="padding:8px 14px;background:var(--surface-100);border-bottom:1px solid var(--line-100);font-size:10px;letter-spacing:0.04em;text-transform:uppercase;color:var(--ink-600);font-weight:600">{{ g.title }}</sc-raw-td>
+                        </sc-raw-tr>
+                        <sc-for list="{{ g.rows }}" as="row" hint-placeholder-count="5">
+                          <sc-raw-tr>
+                            <sc-raw-td style="padding:10px 14px;border-bottom:1px solid var(--line-100);color:var(--ink-700);font-weight:600;background:var(--surface-0);position:sticky;left:0;z-index:1;vertical-align:top"><span title="{{ row.dotTitle }}" style="display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;vertical-align:middle;background:{{ row.dot }}"></span>{{ row.label }}</sc-raw-td>
+                            <sc-for list="{{ row.cells }}" as="cell" hint-placeholder-count="3">
+                              <sc-raw-td style="padding:10px 14px;border-bottom:1px solid var(--line-100);border-left:1px solid var(--line-100);vertical-align:top;background:{{ cell.bg }}">
+                                <div style="font-size:12px;line-height:18px;white-space:pre-line;color:{{ cell.fg }};font-weight:{{ cell.weight }}">{{ cell.value }}</div>
+                              </sc-raw-td>
+                            </sc-for>
+                          </sc-raw-tr>
+                        </sc-for>
+                      </sc-for>
+                    </sc-raw-tbody>
+                  </sc-raw-table>
+                </div>
+                <p style="margin:12px 0 0;font-size:11px;color:var(--ink-600);line-height:16px">{{ compareFootnote }}</p>
+              </sc-if>
+            </div>
+
+          </div>
+          </sc-if>
+        </div>
+      </sc-if>
+

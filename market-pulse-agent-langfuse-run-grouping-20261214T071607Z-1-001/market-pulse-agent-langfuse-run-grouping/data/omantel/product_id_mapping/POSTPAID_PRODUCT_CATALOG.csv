@@ -1,0 +1,72 @@
+product_id,product_name,price,validity_in_days,product_type,unit_in_mb,data_social,gcc_roaming_data_gb,gcc_roaming_minutes,intl_roaming_data_gb,other_roaming_minutes,entertainment_gb,units_minutes,type,units_sms,dial,owner,ui_product_id,product_flag,product_feature,extra_benefits,contract,total_data_gb,local_data_gb,bonus_data_gb,local_voice_minutes,idd_ibp_minutes,idd_gcc_minutes,idd_global_minutes,idd_global_coverage,roaming_minutes,roam_like_home,local_sms,data_rollover,gift_card_value,other_benefits,sub_product_type
+USG_1274270,Roaming Pass - Baqati Platinum,1,30,ROAMING,4096,0,,,,,,30,Addon,0,*171*460#,Omantel,8849,ATL,0,,,,,,,,,,,,,,,,,ROAMING
+USG_1221840,Zong-2000 min-monthly,5,30,VOICE,0,0,0,,,,,2000,Addon,0,*171*424#,Omantel,8512,ATL,0,,,,,,,,,,,,,,,,,idd
+USG_1247510,Baqati Bronze - Booster - 14GB,1,30,DATA,14336,0,0,,,,,,Addon,0,*171*434#,Omantel,,BTL,,,,,,,,,,,,,,,,,,DATA
+USG_1243730,5 OMR-Unlimited-Weekly,5,7,DATA,99999,0,0,,,,,0,Addon,0,*171*410#,Omantel,8498,ATL,0,,,,,,,,,,,,,,,,,DATA
+USG_1273270,Jawazak world - Summer Promo Add on,7,14,ROAMING,10240,0,,,,,,100,Addon,0,*171*419#,Omantel,8507,ATL,Jawazak world,,,,,,,,,,,,,,,,,ROAMING
+USG_1220770,2-OMR-50 Min-Non Auto renewal,2,30,VOICE,0,0,0,,,,,50,Addon,0,*171*403#,Omantel,8491,ATL,Non Auto renewal,,,,,,,,,,,,,,,,,VOICE
+USG_1222010,Jawazak Voice - 5,5,7,ROAMING,0,0,,,,,,50,Addon,0,*171*464#,Omantel,8853,ATL,0,,,,,,,,,,,,,,,,,ROAMING
+USG_1274200,Data Rollover - Bronze+,1,30,DATA,,0,0,,,,,,Addon,0,*171*453#,Omantel,,ATL,,,,,,,,,,,,,,,,,,data_rollover
+USG_1222040,Postpaid BTL GCC voice roaming - 100 mins - 7 days - 2 OMR,2,7,ROAMING,0,0,,,,,,100,Addon,0,*171*432#,Omantel,8843,BTL,GCC voice roaming,,,,,,,,,,,,,,,,,ROAMING
+USG_1230130,Postpaid Unlimited - National SMS,2,0,SMS,0,0,0,,,,,0,Addon,99999,*171*455#,Omantel,0,DUPLICATE_ID,0,,,,,,,,,,,,,,,,,SMS
+USG_1247530,Baqati Gold - Booster - 25GB,1,30,DATA,25600,0,0,,,,,,Addon,0,*171*435#,Omantel,,BTL,,,,,,,,,,,,,,,,,,DATA
+USG_1221950,Baqati ISD 800 Minutes,3,30,VOICE,0,0,0,,,,,800,Addon,0,*171*406#,Omantel,8494,ATL,Auto renewal,,,,,,,,,,,,,,,,,idd
+USG_1248030,Baqati Silver - Khareef Data - 20GB - 12 Months - (New and Upgrade Customers),0,365,DATA,20480,0,0,,,,,,Addon,0,*171*441#,Omantel,,BTL,,,,,,,,,,,,,,,,,,DATA
+USG_1248100,Baqati Platinum - Khareef Data - 50GB - 1 Month - (Existing customers),1,30,DATA,51200,0,0,,,,,,Addon,0,*171*448#,Omantel,,BTL,,,,,,,,,,,,,,,,,,DATA
+USG_1110050,Expat National Day,1,1,DATA,1024,0,0,,,,,50,Addon,0,*171*449#,Omantel,8844,ATL,0,,,,,,,,,,,,,,,,,DATA
+USG_1248070,Baqati Bronze Plus - Khareef Data - 10GB - 1 Month - (Existing customers),1,30,DATA,10240,0,0,,,,,,Addon,0,*171*445#,Omantel,,BTL,,,,,,,,,,,,,,,,,,DATA
+USG_1270960,Jawazak inflight bundle,5,1,ROAMING,0,0,,,,,,0,Addon,0,*171*418#,Omantel,8506,ATL,Jawazak inflight,,,,,,,,,,,,,,,,,inflight_roaming
+USG_1270700,6 OMR-2GB_15 min_3 Day - GCC,6,3,ROAMING,2048,0,,,,,,15,Addon,0,*171*413#,Omantel,8501,ATL,GCC Roaming,,,,,,,,,,,,,,,,,ROAMING
+USG_1274490,baqati 22-12 months,22,0,COMBO,51200,,50,,6,,,999999,Base_Plan,0,*171*704#,Omantel,9381,ATL,12 Month Contract,"GCC roaming: main plan data usable across GCC; Monthly Baqati Gift Box, choose one: YouTube Premium, App Store/Google Play discount, gaming gift cards, TMDone, Talabat, Shahid, Omantel Entertainer, Yango/Otaxi, TOD Mobile, Sony Liv; Rollover of unused main plan data to next month; Smart SIM available for OMR 1/month",12 months,76,50,20,Unlimited,,,100,72 countries,50,,Pay-per-use (9 Bz/SMS),Yes,2,"2 gifts of your choice: App purchases 2 OMR discount, Gift cards 2 OMR discount, Talabat 2 OMR discount, TM Done 2 OMR discount, Omantel Entertainer free subscription, Shahid VIP free subscription, YouTube Premium 65% discount on subscription, TOD Mobile 50% discount on subscription, Yango / Otaxi free subscription & 1 OMR voucher", data_voice_combo
+USG_1274470,baqati 14-12 months,14,0,COMBO,24576,,24,,1,,,999999,Base_Plan,0,*171*702#,Omantel,9379,ATL,12 Month Contract,"GCC roaming: main plan data usable across GCC; Monthly Baqati Gift Box, choose one: YouTube Premium, App Store/Google Play discount, gaming gift cards, TMDone, Talabat, Shahid, Omantel Entertainer, Yango/Otaxi, TOD Mobile, Sony Liv; Rollover of unused main plan data to next month; Smart SIM available for OMR 1/month",12 months,31,24,6,Unlimited,,,50,72 countries,10,,Pay-per-use (9 Bz/SMS),Yes,1,"1 gift of your choice: App purchase 1 OMR discount, Gift cards 1 OMR discount, Talabat 1 OMR voucher, TMDone 1 OMR voucher, Omantel Entertainer 50% discount on subscription, Shahid VIP 50% discount on subscription, YouTube Premium 30% discount on subscription, TOD Mobile 25% discount on subscription, Yango / Otaxi free subscription & 1 OMR voucher", data_voice_combo
+USG_1221010,1 OMR-250 Min I/B/P- With auto renewal,1,30,VOICE,0,0,0,,,,,250,Addon,0,*171*405#,Omantel,8493,ATL,Non Auto renewal,,,,,,,,,,,,,,,,,idd
+USG_122020,Postpaid BTL GCC voice roaming minutes - 25 minutes - 1 day - 500 BZ,0.5,1,ROAMING,0,0,,,,,,25,Addon,0,*171*431#,Omantel,8842,BTL,GCC voice roaming,,,,,,,,,,,,,,,,,ROAMING
+USG_1274190,Data Rollover - Green,1,30,DATA,,0,0,,,,,,Addon,0,*171*454#,Omantel,,ATL,,,,,,,,,,,,,,,,,,data_rollover
+USG_1248060,Baqati Green - Khareef Data - 5GB - 1 Month - (Existing customers),1,30,DATA,5120,0,0,,,,,,Addon,0,*171*444#,Omantel,,BTL,,,,,,,,,,,,,,,,,,DATA
+USG_1247020,Postpaid BTL Unlimited National data - 1 day - 1 OMR,1,1,DATA,99999,0,0,,,,,0,Addon,0,*171*429#,Omantel,8840,BTL,unlimted data,,,,,,,,,,,,,,,,,DATA
+USG_1273280,Postpaid BTL - World Roaming,4,7,ROAMING,5120,0,,,,,,0,Addon,0,*171*433#,Omantel,8173,BTL,World Roaming,,,,,,,,,,,,,,,,,ROAMING
+USG_1221810,UAE-Unlimited weekly,3,7,VOICE,0,0,0,,,,,99999,Addon,0,*171*421#,Omantel,8509,ATL,0,,,,,,,,,,,,,,,,,idd
+USG_1221940,Baqati ISD 800 Minutes ? Auto Renewal,3,30,VOICE,0,0,0,,,,,800,Addon,0,*171*407#,Omantel,8495,ATL,Non Auto renewal,,,,,,,,,,,,,,,,,idd
+USG_1248020,Baqati Bronze Plus - Khareef Data - 10GB - 12 Months - (New and Upgrade Customers),0,365,DATA,10240,0,0,,,,,,Addon,0,*171*440#,Omantel,,BTL,,,,,,,,,,,,,,,,,,DATA
+USG_1244220,3 OMR-2GB-weekly,3,7,DATA,2048,0,0,,,,,0,Addon,0,*171*411#,Omantel,8499,ATL,0,,,,,,,,,,,,,,,,,DATA
+USG_1222030,Postpaid BTL GCC voice roaming minutes - 50 minutes - 3 day - 1 OMR,1,3,ROAMING,0,0,,,,,,50,Addon,0,*171*430#,Omantel,8841,BTL,GCC  voice roaming,,,,,,,,,,,,,,,,,ROAMING
+USG_1222100,Jawazak Voice - 3,3,7,ROAMING,0,0,,,,,,25,Addon,0,*171*463#,Omantel,8852,ATL,0,,,,,,,,,,,,,,,,,ROAMING
+USG_1248040,Baqati Gold - Khareef Data - 30GB - 12 Months - (New and Upgrade Customers),0,365,DATA,30720,0,0,,,,,,Addon,0,*171*442#,Omantel,,BTL,,,,,,,,,,,,,,,,,,DATA
+USG_1221800,UAE-100 minutes-weekly,1,7,VOICE,0,0,0,,,,,100,Addon,0,*171*420#,Omantel,8508,ATL,0,,,,,,,,,,,,,,,,,idd
+USG_1270710,10 OMR-4GB_30 min_7 Day-GCC,10,7,ROAMING,4096,0,,,,,,30,Addon,0,*171*414#,Omantel,8502,ATL,GCC Roaming,,,,,,,,,,,,,,,,,ROAMING
+USG_1246990,Postpaid BTL Unlimited Youtube - 1 day - 500 BZ,0.5,1,DATA,99999,0,0,,,,,0,Addon,0,*171*427#,Omantel,8838,BTL,unlimted youtube,,,,,,,,,,,,,,,,,DATA
+USG_1271760,15 OMR-2GB_15 min_7 Day,15,7,ROAMING,2048,0,,,,,,15,Addon,0,*171*415#,Omantel,8503,ATL,0,,,,,,,,,,,,,,,,,ROAMING
+USG_1271770,24 OMR-4GB_30 min_30 Day,24,30,ROAMING,4096,0,,,,,,30,Addon,0,*171*416#,Omantel,8504,ATL,0,,,,,,,,,,,,,,,,,ROAMING
+USG_1273990,Roam Pass - 4,4,7,ROAMING,5120,0,,,,,,15,Addon,0,*171*462#,Omantel,8851,ATL,0,,,,,,,,,,,,,,,,,ROAMING
+USG_1247520,Baqati Silver - Booster - 20GB,1,30,DATA,20480,0,0,,,,,,Addon,0,*171*437#,Omantel,,BTL,,,,,,,,,,,,,,,,,,DATA
+USG_1274500,baqati 28-12 months,28,0,COMBO,76800,,75,,7,,,999999,Base_Plan,0,*171*705#,Omantel,9382,ATL,12 Month Contract,"GCC roaming: main plan data usable across GCC; Monthly Baqati Gift Box, choose one: YouTube Premium, App Store/Google Play discount, gaming gift cards, TMDone, Talabat, Shahid, Omantel Entertainer, Yango/Otaxi, TOD Mobile, Sony Liv; Rollover of unused main plan data to next month; Smart SIM available for OMR 1/month",12 months,102,75,20,Unlimited,,,200,72 countries,75,,Pay-per-use (9 Bz/SMS),Yes,3,"2 gifts of your choice: App purchases 3 OMR discount, Gift cards 3 OMR discount, Talabat 3 OMR discount, TM Done 3 OMR discount, Omantel Entertainer free subscription, Shahid VIP free subscription, YouTube Premium free subscription, TOD Mobile 75% discount on subscription, Yango / Otaxi free subscription & 2 OMR voucher", data_voice_combo
+USG_1220480,5-OMR-180 Min-Non Auto renewal,5,30,VOICE,0,0,0,,,,,180,Addon,0,*171*401#,Omantel,8488,ATL,Non Auto renewal,,,,,,,,,,,,,,,,,VOICE
+USG_1220550,5-OMR-180 Min-Auto renewal,5,30,VOICE,0,0,0,,,,,180,Addon,0,*171*402#,Omantel,8490,ATL,Auto renewal,,,,,,,,,,,,,,,,,VOICE
+USG_1247000,Postpaid BTL Unlimited Youtube - 2 days - 1 OMR,1,2,DATA,99999,0,0,,,,,0,Addon,0,*171*426#,Omantel,8837,BTL,unlimted youtube,,,,,,,,,,,,,,,,,DATA
+USG_1220770,50 International Minutes - One time,2,30,VOICE,0,0,0,,,,,50,Addon,0,*171*458#,Omantel,8847,DUPLICATE_ID,0,,,,,,,,,,,,,,,,,VOICE
+USG_1247030,Postpaid BTL Unlimited National data - 2 days - 1 OMR,1,2,DATA,99999,0,0,,,,,0,Addon,0,*171*428#,Omantel,8839,BTL,unlimted data,,,,,,,,,,,,,,,,,DATA
+USG_1230130,2 OMR-Unlimited SMS,2,30,SMS,0,0,0,,,,,0,Addon,99999,*171*408#,Omantel,8496,ATL,0,,,,,,,,,,,,,,,,,SMS
+USG_1274230,Data Rollover - Platinum,1,30,DATA,,0,0,,,,,,Addon,0,*171*450#,Omantel,,ATL,,,,,,,,,,,,,,,,,,data_rollover
+USG_1221830,Zong-300 min-weekly,3,7,VOICE,0,0,0,,,,,300,Addon,0,*171*423#,Omantel,8511,ATL,0,,,,,,,,,,,,,,,,,idd
+USG_1274510,baqati 38-12 months,38,0,COMBO,102400,,100,,10,,,999999,Base_Plan,0,*171*706#,Omantel,9383,ATL,12 Month Contract,"GCC roaming: main plan data usable across GCC; Monthly Baqati Gift Box, choose one: YouTube Premium, App Store/Google Play discount, gaming gift cards, TMDone, Talabat, Shahid, Omantel Entertainer, Yango/Otaxi, TOD Mobile, Sony Liv; Rollover of unused main plan data to next month; Smart SIM available for OMR 1/month",12 months,160,100,50,Unlimited,,,300,72 countries,100,,Pay-per-use (9 Bz/SMS),Yes,4,"2 gifts of your choice: App purchases 4 OMR discount, Gift cards 4 OMR discount, Talabat 4 OMR discount, TMDone 4 OMR discount, Omantel Entertainer free subscription, Shahid VIP free subscription, YouTube Premium free subscription, TOD Mobile free subscription, Yango / Otaxi free subscription & 3 OMR voucher", data_voice_combo
+USG_1222110,Internation 50 Mins,3,30,VOICE,0,0,0,,,,,50,Addon,0,*171*456#,Omantel,8845,ATL,0,,,,,,,,,,,,,,,,,idd
+USG_1247500,Baqati Green - Booster - 7GB,1,30,DATA,7168,0,0,,,,,,Addon,0,*171*438#,Omantel,,BTL,,,,,,,,,,,,,,,,,,DATA
+USG_1274480,baqati 18-12 months,18,0,COMBO,30720,,30,,3,,,999999,Base_Plan,0,*171*703#,Omantel,9380,ATL,12 Month Contract,"GCC roaming: main plan data usable across GCC; Monthly Baqati Gift Box, choose one: YouTube Premium, App Store/Google Play discount, gaming gift cards, TMDone, Talabat, Shahid, Omantel Entertainer, Yango/Otaxi, TOD Mobile, Sony Liv; Rollover of unused main plan data to next month; Smart SIM available for OMR 1/month",12 months,43,30,10,Unlimited,,,75,72 countries,25,,Pay-per-use (9 Bz/SMS),Yes,1,"1 gift of your choice: App purchase 1 OMR discount, Gift cards 1 OMR discount, Talabat 1 OMR voucher, TMDone 1 OMR voucher, Omantel Entertainer 50% discount on subscription, Shahid VIP 50% discount on subscription, YouTube Premium 30% discount on subscription, TOD Mobile 25% discount on subscription, Yango / Otaxi free subscription & 1 OMR voucher", data_voice_combo
+USG_1244330,1 OMR -1 GB-Daily,1,1,DATA,1024,0,0,,,,,0,Addon,0,*171*412#,Omantel,8500,ATL,0,,,,,,,,,,,,,,,,,DATA
+USG_1247540,Baqati Platinum - Booster - 60GB,1,30,DATA,61440,0,0,,,,,,Addon,0,*171*436#,Omantel,,BTL,,,,,,,,,,,,,,,,,,DATA
+USG_1274220,Data Rollover - Gold,1,30,DATA,,0,0,,,,,,Addon,0,*171*451#,Omantel,,ATL,,,,,,,,,,,,,,,,,,data_rollover
+USG_1274000,Jawazak World - 5 OR,5,3,ROAMING,4096,0,,,,,,15,Addon,0,*171*459#,Omantel,8848,ATL,0,,,,,,,,,,,,,,,,,ROAMING
+USG_1274460,baqati 11-no contract,11,0,COMBO,20480,,20,,0,,,1000,Base_Plan,0,*171*701#,Omantel,9378,ATL,No Contract,GCC roaming: main plan data usable across GCC; App Store/Google Play discount (no Gift Box on no-contract plan); Data rollover available as paid add-on (OMR 2/month); Smart SIM available for OMR 1/month,No contract,20,20,0,1000,,,25,72 countries,0,,Pay-per-use (9 Bz/SMS),Paid add-on (OMR 2/month),0,, data_voice_combo
+USG_1221830,Zong Offer weekly pack,2,7,VOICE,0,0,0,,,,,300,Addon,0,*171*457#,Omantel,8846,DUPLICATE_ID,0,,,,,,,,,,,,,,,,,VOICE
+USG_1220810,1 OMR-250 Min I/B/P- Without auto renewal,1,30,VOICE,0,0,0,,,,,250,Addon,0,*171*404#,Omantel,8492,ATL,Auto renewal,,,,,,,,,,,,,,,,,idd
+USG_1274210,Data Rollover - Silver,1,30,DATA,,0,0,,,,,,Addon,0,*171*452#,Omantel,,ATL,,,,,,,,,,,,,,,,,,data_rollover
+USG_1270690,4 OMR-1GB-1 Day-GCC,4,1,ROAMING,1024,0,,,,,,0,Addon,0,*171*417#,Omantel,8505,ATL,GCC Roaming,,,,,,,,,,,,,,,,,ROAMING
+USG_1221820,UAE-1500 min-Monthly,5,30,VOICE,0,0,0,,,,,1500,Addon,0,*171*422#,Omantel,8510,ATL,0,,,,,,,,,,,,,,,,,idd
+USG_1222110,3 OMR - IDD Voice World Calling,3,30,VOICE,0,0,0,,,,,0,Addon,0,*171*425#,Omantel,8836,BTL,International world calling,,,,,,,,,,,,,,,,,VOICE
+USG_1273980,Roam Pass - 2,2,3,ROAMING,2048,0,,,,,,10,Addon,0,*171*461#,Omantel,8850,ATL,0,,,,,,,,,,,,,,,,,ROAMING
+USG_1248090,Baqati Gold - Khareef Data - 30GB - 1 Month - (Existing customers),1,30,DATA,30720,0,0,,,,,,Addon,0,*171*447#,Omantel,,BTL,,,,,,,,,,,,,,,,,,DATA
+USG_1243630,5 OMR-5 GB-Weekly,5,7,DATA,5120,0,0,,,,,0,Addon,0,*171*409#,Omantel,8497,ATL,0,,,,,,,,,,,,,,,,,DATA
+USG_1248050,Baqati Platinum - Khareef Data - 50GB - 12 Months - (New and Upgrade Customers),0,365,DATA,51200,0,0,,,,,,Addon,0,*171*443#,Omantel,,BTL,,,,,,,,,,,,,,,,,,DATA
+USG_1248010,Baqati Green - Khareef Data - 5GB - 12 Months - (New and Upgrade Customers),0,365,DATA,5120,0,0,,,,,,Addon,0,*171*439#,Omantel,,BTL,,,,,,,,,,,,,,,,,,DATA
+USG_1248080,Baqati Silver - Khareef Data - 20GB - 1 Month - (Existing customers),1,30,DATA,20480,0,0,,,,,,Addon,0,*171*446#,Omantel,,BTL,,,,,,,,,,,,,,,,,,DATA
+EXCEL_BAQATI_AL_UFUQ,baqati al ufuq-12 months,99,0,COMBO,99999999,,50,,50,,,999999,Base_Plan,99999,,Omantel,,ATL,12 Month Contract,,12 months,Unlimited,Unlimited,0,Unlimited,,,500,72 countries,500,,Unlimited,,0,, data_voice_sms_combo
